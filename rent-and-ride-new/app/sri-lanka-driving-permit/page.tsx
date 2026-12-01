@@ -11,6 +11,7 @@ import PermitSection from "@/components/PermitSection";
 import FaqList from "@/components/FaqList";
 import { FAQS } from "@/data/content";
 import { REAL } from "@/data/photos";
+import { asset } from "@/lib/asset";
 import { whatsappLink } from "@/lib/site";
 import { SECTION_OFFSET } from "@/lib/sections";
 
@@ -71,6 +72,29 @@ const WHY_CHOOSE = [
     Icon: HiOutlineShieldCheck,
     title: "Ready for Your Ride",
     body: "Collect your permit alongside a well-maintained scooter, motorbike, or tuk-tuk with free helmets.",
+  },
+];
+
+const ISSUED_PERMIT_PHOTOS = [
+  {
+    src: "/permit/permit-scooter.jpg",
+    position: "center 30%",
+    alt: "Happy rider giving a thumbs-up on a red scooter with his Sri Lankan driving permit",
+  },
+  {
+    src: "/permit/permit-sign.jpg",
+    position: "center 20%",
+    alt: "Traveler smiling with his issued AA Sri Lankan driving permit beside the Rent & Ride Weligama sign",
+  },
+  {
+    src: "/permit/permit-shop.jpg",
+    position: "center 22%",
+    alt: "Customer inside Rent & Ride Weligama holding his issued Sri Lankan temporary driving permit",
+  },
+  {
+    src: "/permit/permit-dmt.jpg",
+    position: "center 35%",
+    alt: "Two travelers at Rent & Ride Weligama holding their issued Sri Lankan driving permit",
   },
 ];
 
@@ -164,8 +188,8 @@ export default function SriLankaDrivingPermitPage() {
       </PageHero>
 
       <section id="do-tourists-need-a-permit" className={`bg-white py-12 md:py-20 ${SECTION_OFFSET}`}>
-        <div className="container-x">
-          <div data-reveal className="max-w-3xl">
+        <div className="container-x grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
+          <div data-reveal>
             <h2 className="h-section">Do Tourists Need a Sri Lankan Driving Permit?</h2>
             <div className="mt-4 space-y-4 text-sm leading-7 text-ink-soft md:text-[0.9375rem]">
               <p>
@@ -182,6 +206,20 @@ export default function SriLankaDrivingPermitPage() {
                 Sri Lanka.
               </p>
             </div>
+          </div>
+
+          <div
+            data-reveal="right"
+            className="skeleton mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-2xl border border-line shadow-lift lg:ml-auto"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={asset("/permit/permit-sign.jpg")}
+              alt="Happy traveler holding his issued Sri Lankan driving permit beside the Rent & Ride Weligama sign"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover object-[center_20%]"
+            />
           </div>
         </div>
       </section>
@@ -266,8 +304,42 @@ export default function SriLankaDrivingPermitPage() {
         </div>
       </section>
 
+      <section id="issued-permits" className={`bg-white py-12 md:py-20 ${SECTION_OFFSET}`}>
+        <div className="container-x">
+          <div data-reveal>
+            <p className="eyebrow">Real Travelers</p>
+            <h2 className="h-section mt-2">Permits Issued at Our Shop</h2>
+            <p className="lead mt-1 max-w-xl">
+              International riders collecting their Sri Lankan driving permits right here in Weligama.
+            </p>
+          </div>
+
+          <ul
+            data-reveal-stagger
+            className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-4"
+          >
+            {ISSUED_PERMIT_PHOTOS.map((photo) => (
+              <li
+                key={photo.src}
+                className="skeleton aspect-[3/4] overflow-hidden rounded-2xl border border-line/70 shadow-card"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={asset(photo.src)}
+                  alt={photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                  style={{ objectPosition: photo.position }}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {PERMIT_FAQS.length > 0 && (
-        <section id="faq" className={`bg-white py-12 md:py-20 ${SECTION_OFFSET}`}>
+        <section id="faq" className={`py-12 md:py-20 ${SECTION_OFFSET}`}>
           <div className="container-x max-w-3xl">
             <h2 data-reveal className="h-section">FAQ</h2>
             <div className="mt-6">

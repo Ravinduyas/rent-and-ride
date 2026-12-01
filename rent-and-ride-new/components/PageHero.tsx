@@ -1,4 +1,5 @@
 import { PAGE_HERO } from "@/data/content";
+import { asset } from "@/lib/asset";
 import { responsive, HERO_WIDTHS } from "@/lib/img";
 
 /**
@@ -22,11 +23,13 @@ export default function PageHero({
   imagePosition?: string;
   children?: React.ReactNode;
 }) {
+  const isDirectFile = /\.(?:jpe?g|png|webp|avif)$/i.test(image);
+
   return (
     <section className="relative isolate overflow-hidden bg-ink">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        {...responsive(image, HERO_WIDTHS, "100vw")}
+        {...(isDirectFile ? { src: asset(image) } : responsive(image, HERO_WIDTHS, "100vw"))}
         fetchPriority="high"
         loading="eager"
         alt=""

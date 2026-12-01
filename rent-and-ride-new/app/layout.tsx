@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Playfair_Display, Caveat } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { asset } from "@/lib/asset";
 import Header from "@/components/Header";
@@ -10,25 +10,39 @@ import RouteProgress from "@/components/RouteProgress";
 import ScrollEffects from "@/components/ScrollEffects";
 import HideOn from "@/components/HideOn";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+// Fonts are self-hosted (Latin subset from Google Fonts) so the build never
+// has to reach Google: next/font/google crashed CI when a fetch came back odd.
+const poppins = localFont({
+  src: [
+    { path: "./fonts/poppins-300.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/poppins-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/poppins-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/poppins-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/poppins-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-poppins",
   display: "swap",
+  fallback: ["system-ui", "Arial", "sans-serif"],
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+const playfair = localFont({
+  src: [
+    { path: "./fonts/playfair-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/playfair-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-playfair",
   display: "swap",
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["500", "600"],
+const caveat = localFont({
+  src: [
+    { path: "./fonts/caveat-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/caveat-600.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-caveat",
   display: "swap",
+  fallback: ["cursive"],
 });
 
 export const metadata: Metadata = {

@@ -7,12 +7,12 @@ const STEPS = [
   {
     Icon: HiOutlineIdentification,
     title: "Send your documents",
-    body: "WhatsApp us a photo of your home driving licence (with a motorcycle category) and your passport.",
+    body: "WhatsApp us clear photos of your passport-size photograph, passport information page, and International Driving Permit (IDP).",
   },
   {
     Icon: HiOutlineDocumentText,
     title: "We handle the paperwork",
-    body: "We prepare and submit the application for your Sri Lankan recognition permit and keep you updated on WhatsApp.",
+    body: "We assist with the application process for your Sri Lankan driving permit and provide you with a digital copy on WhatsApp on the same day.",
   },
   {
     Icon: HiOutlineBadgeCheck,
@@ -27,7 +27,7 @@ export default function PermitSection({ id }: { id: string }) {
     <section id={id} className={`bg-white py-12 md:py-20 ${SECTION_OFFSET}`}>
       <div className="container-x">
         <div data-reveal>
-          <h2 className="h-section">How it works</h2>
+          <h2 className="h-section">How it works?</h2>
           <p className="lead mt-1 max-w-xl">Three simple steps, all handled over WhatsApp.</p>
         </div>
 

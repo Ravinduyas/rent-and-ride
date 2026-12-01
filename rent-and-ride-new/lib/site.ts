@@ -8,13 +8,13 @@
  */
 export const SITE = {
   name: "Rent & Ride Weligama",
-  tagline: "Ride More. Worry Less.",
+  tagline: "Rent Your Ride. Discover your Sri Lanka/Island.",
   phoneDisplay: "+94 76 120 1675",
   phoneHref: "tel:+94761201675",
   /** International format, digits only, for wa.me links. */
   whatsapp: "94761201675",
   email: "rentandrideweligama@gmail.com",
-  address: ["161, Kaldbram Watta, Polena,", "Weligama 81700, Sri Lanka"],
+  address: ["165 Kalderam watta,", "Weligama 81700"],
   hours: "7:00 AM – 9:00 PM",
   hoursNote: "Open daily",
   /** Google Maps share link for the business listing. */
@@ -44,9 +44,10 @@ export function whatsappLink(message = "Hi Rent & Ride! I'd like to rent a scoot
 
 export const NAV = [
   { label: "Home", href: "/" },
-  { label: "Scooters & Bikes", href: "/scooters" },
+  { label: "Scooters", href: "/scooters" },
+  { label: "Bikes", href: "/bikes" },
   { label: "Tuk-Tuks", href: "/three-wheelers" },
-  { label: "Driving Permit", href: "/driving-permit" },
+  { label: "Driving Permit", href: "/sri-lanka-driving-permit" },
   { label: "About", href: "/about" },
   { label: "Reviews", href: "/reviews" },
   { label: "FAQ", href: "/faq" },

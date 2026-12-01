@@ -9,7 +9,7 @@ import VehicleCard from "@/components/VehicleCard";
 import FeaturedCarousel from "@/components/FeaturedCarousel";
 import YouTubeShorts from "@/components/YouTubeShorts";
 import { SHORTS, YOUTUBE_SHORTS } from "@/data/shorts";
-import { Stars } from "@/components/ReviewCard";
+import { TripadvisorBubbles } from "@/components/ReviewCard";
 import ReviewSlider from "@/components/ReviewSlider";
 import ReviewDeck from "@/components/ReviewDeck";
 import Social from "@/components/Social";
@@ -72,15 +72,16 @@ export default function Home() {
           {/* CSS-only entrance (see .hero-intro): the headline must not wait
               for JavaScript to download before it can appear. */}
           <div className="hero-intro max-w-xl">
-            <p className="eyebrow">Bike &amp; Scooter Rental in Weligama</p>
-            <h1 className="mt-3 text-[2.5rem] font-semibold md:mt-4 leading-[1.08] tracking-tight text-ink md:text-6xl">
-              Ride More.
+            <p className="eyebrow">Bike, Scooters &amp; Tuk Tuk Rental in Weligama, Sri Lanka</p>
+            <h1 className="mt-3 text-[2.125rem] font-semibold leading-[1.1] tracking-tight text-ink sm:text-[2.5rem] md:mt-4 md:text-5xl lg:text-[3.35rem]">
+              Rent Your Ride
               <br />
-              <span className="text-gold">Worry Less.</span>
+              <span className="text-gold">Discover your Sri Lanka/Island.</span>
             </h1>
-            <p className="lead mt-4 max-w-md text-ink-soft sm:mt-5">
-              Explore Weligama, Mirissa &amp; Ahangama with our reliable bikes and
-              scooters. Easy booking, local support, and unforgettable journeys.
+            <p className="lead mt-4 max-w-lg text-ink-soft sm:mt-5">
+              Explore the beauty of Sri Lanka of your own pace with Rent &amp; Ride Weligama.
+              Choose from our range of well-maintained Vehicles and friendly Local support to
+              make your journey across the island more convenient.
             </p>
           </div>
         </div>
@@ -132,16 +133,24 @@ export default function Home() {
 
       {/* Featured vehicles */}
       <section className="container-x py-12 md:py-20">
-        <div data-reveal className="flex items-end justify-between gap-3">
+        <div data-reveal className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="h-section">Featured Vehicles</h2>
             <p className="lead mt-1 hidden sm:block">
               Our most popular scooters, bikes and tuk-tuks — perfect for exploring the South Coast.
             </p>
           </div>
-          <Link href="/scooters" className="flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-gold-deep hover:underline">
-            View all <span className="hidden sm:inline">vehicles</span> <HiArrowRight />
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-gold-deep">
+            <Link href="/scooters" className="inline-flex min-h-11 items-center gap-1 hover:underline">
+              Scooters <HiArrowRight />
+            </Link>
+            <Link href="/bikes" className="inline-flex min-h-11 items-center gap-1 hover:underline">
+              Bikes <HiArrowRight />
+            </Link>
+            <Link href="/three-wheelers" className="inline-flex min-h-11 items-center gap-1 hover:underline">
+              Tuk-Tuks <HiArrowRight />
+            </Link>
+          </div>
         </div>
 
         {/* Phones/tablets: photo-led swipe cards. Desktop: five compact cards. */}
@@ -166,8 +175,9 @@ export default function Home() {
           <div className="max-w-md p-6 text-white sm:p-8 md:p-10">
             <h2 className="text-2xl font-semibold md:text-3xl">Explore the South Coast</h2>
             <p className="mt-3 text-sm leading-7 text-white/85">
-              From hidden beaches to surf spots, our bikes and scooters help you
-              experience the real Sri Lanka.
+              Discover beautiful beaches scenic coastal roads and local attractions in
+              Weligama, Mirissa and Ahangama. Enjoy the freedom to explore these beautiful
+              destinations at your own pace.
             </p>
             <Link href="/about" className="btn-gold mt-6">
               Explore Routes <HiArrowRight />
@@ -202,7 +212,7 @@ export default function Home() {
             <p className="lead mt-1">Real reviews from travelers who rode with us.</p>
           </div>
           <a href={SITE.reviews.tripadvisor} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 text-sm font-medium text-ink">
-            <SiTripadvisor className="text-[#00AF87]" size={20} /> Tripadvisor <Stars />
+            <SiTripadvisor className="text-[#00AF87]" size={20} /> Tripadvisor <TripadvisorBubbles />
           </a>
         </div>
 

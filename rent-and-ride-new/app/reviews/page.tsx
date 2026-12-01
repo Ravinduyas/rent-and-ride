@@ -1,7 +1,7 @@
 import { HiArrowRight } from "react-icons/hi";
 import { SiGoogle, SiTripadvisor } from "react-icons/si";
 import PageHero from "@/components/PageHero";
-import ReviewCard, { Stars } from "@/components/ReviewCard";
+import ReviewCard, { Stars, TripadvisorBubbles } from "@/components/ReviewCard";
 import { REVIEWS, GALLERY } from "@/data/content";
 import { SITE } from "@/lib/site";
 import { REAL } from "@/data/photos";
@@ -48,7 +48,7 @@ export default function ReviewsPage() {
             <h2 className="flex items-center gap-2 font-semibold text-ink">
               <SiTripadvisor className="text-[#00AF87]" size={20} /> Tripadvisor
             </h2>
-            <Stars />
+            <TripadvisorBubbles />
           </div>
           <p className="mt-2 text-[0.8125rem] text-ink-muted">Traveler photos from the road.</p>
           <ul className="mt-5 grid grid-cols-2 gap-3">

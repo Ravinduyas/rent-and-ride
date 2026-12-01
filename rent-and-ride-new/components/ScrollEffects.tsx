@@ -28,7 +28,9 @@ export default function ScrollEffects() {
           io.unobserve(e.target);
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+      // threshold: 0 so tall containers (e.g. the photo-heavy Google Reviews card)
+      // reveal as soon as their top enters view instead of waiting for 12% of their height.
+      { rootMargin: "0px 0px -4% 0px", threshold: 0 }
     );
 
     const markLoaded = (img: HTMLImageElement) => img.classList.add("is-loaded");

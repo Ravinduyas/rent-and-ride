@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { FaQuoteLeft } from "react-icons/fa";
 import { SiGoogle, SiTripadvisor } from "react-icons/si";
 import type { Review } from "@/data/content";
-import { Stars } from "./ReviewCard";
+import { asset } from "@/lib/asset";
+import { Stars, TripadvisorBubbles } from "./ReviewCard";
 
 const AUTO_MS = 6500;
 const SWIPE_PX = 70;
@@ -98,19 +99,35 @@ export default function ReviewDeck({ reviews }: { reviews: Review[] }) {
               key={r.name}
               aria-hidden={!front || undefined}
               style={{ ...style, gridArea: "1 / 1" }}
-              className="flex flex-col rounded-2xl border border-line bg-white p-4 shadow-lift"
+              className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-lift"
             >
-              <FaQuoteLeft className="text-gold/40" size={20} aria-hidden />
-              <p className="mt-2 flex-1 text-[0.8125rem] leading-6 text-ink-soft">{r.text}</p>
-              <div className="mt-3 flex items-center gap-2.5 border-t border-line pt-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-soft text-sm font-semibold text-gold-deep">
-                  {r.name[0]}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-ink">{r.name}</p>
-                  <Stars className="mt-0.5" />
+              {r.photo && (
+                <div className="skeleton aspect-[16/10] w-full overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={asset(r.photo)}
+                    alt={r.photoAlt ?? `Photo from ${r.name}'s review`}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="pointer-events-none h-full w-full object-cover"
+                    style={r.photoPosition ? { objectPosition: r.photoPosition } : undefined}
+                  />
                 </div>
-                <SourceIcon className={r.source === "Google" ? "text-[#4285F4]" : "text-[#00AF87]"} size={16} aria-label={r.source} />
+              )}
+              <div className="flex flex-1 flex-col p-4">
+                <FaQuoteLeft className="text-gold/40" size={20} aria-hidden />
+                <p className="mt-2 line-clamp-4 flex-1 text-[0.8125rem] leading-6 text-ink-soft">{r.text}</p>
+                <div className="mt-3 flex items-center gap-2.5 border-t border-line pt-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-soft text-sm font-semibold text-gold-deep">
+                    {r.name[0]}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-ink">{r.name}</p>
+                    {r.source === "Tripadvisor" ? <TripadvisorBubbles className="mt-1" /> : <Stars className="mt-0.5" />}
+                  </div>
+                  <SourceIcon className={r.source === "Google" ? "text-[#4285F4]" : "text-[#00AF87]"} size={16} aria-label={r.source} />
+                </div>
               </div>
             </article>
           );

@@ -14,16 +14,17 @@ import {
   HiOutlineClock,
   HiOutlineIdentification,
 } from "react-icons/hi";
-import { MdTwoWheeler, MdElectricRickshaw } from "react-icons/md";
+import { MdElectricScooter, MdTwoWheeler, MdElectricRickshaw } from "react-icons/md";
 import Logo from "./Logo";
 import { NAV, SITE, whatsappLink } from "@/lib/site";
 
 // Icons for the phone menu, by link.
 const NAV_ICONS: Record<string, typeof HiOutlineHome> = {
   "/": HiOutlineHome,
-  "/scooters": MdTwoWheeler,
+  "/scooters": MdElectricScooter,
+  "/bikes": MdTwoWheeler,
   "/three-wheelers": MdElectricRickshaw,
-  "/driving-permit": HiOutlineIdentification,
+  "/sri-lanka-driving-permit": HiOutlineIdentification,
   "/about": HiOutlineInformationCircle,
   "/reviews": HiOutlineStar,
   "/faq": HiOutlineQuestionMarkCircle,
@@ -33,7 +34,7 @@ const NAV_ICONS: Record<string, typeof HiOutlineHome> = {
 // Pages that open with a photo banner: there the header starts out
 // see-through over the photo and turns solid white once the page scrolls.
 // "/" is the home hero; the rest use PageHero (dark photo, white text).
-const OVER_PHOTO = ["/", "/about", "/contact", "/faq", "/reviews", "/scooters", "/three-wheelers", "/driving-permit"];
+const OVER_PHOTO = ["/", "/about", "/contact", "/faq", "/reviews", "/scooters", "/bikes", "/three-wheelers", "/sri-lanka-driving-permit"];
 
 export default function Header() {
   const [open, setOpen] = useState(false);

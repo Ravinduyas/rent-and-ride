@@ -24,9 +24,9 @@ export default function ThankYouPage() {
       </Link>
       <p className="mt-14 flex items-end gap-2 font-script text-3xl leading-tight text-ink-soft">
         <span>
-          Ride More.
+          Rent Your Ride
           <br />
-          Worry Less.
+          Discover your Sri Lanka/Island.
         </span>
         <PalmMark className="h-9 w-9 text-gold" />
       </p>

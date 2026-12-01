@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { HiArrowRight } from "react-icons/hi";
 import type { Vehicle } from "@/data/vehicles";
 import { responsive } from "@/lib/img";
 import { specs } from "@/lib/booking";
@@ -76,9 +75,6 @@ export default function FeaturedCarousel({ vehicles }: { vehicles: Vehicle[] }) 
                 <span className="block text-xl font-semibold leading-tight">{v.name}</span>
                 <span className="mt-0.5 block text-xs text-white/75">
                   {specs(v, " · ")} · {v.seats} people
-                </span>
-                <span className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold text-ink transition group-hover:bg-gold-soft">
-                  Book now <HiArrowRight />
                 </span>
               </span>
             </Link>

@@ -25,8 +25,10 @@ export default function VehicleCard({
   const row = !compact;
 
   return (
-    <article
-      className={`card group flex h-full overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lift ${
+    <Link
+      href={`/book/?vehicle=${v.slug}`}
+      aria-label={`Book the ${v.name}, $${v.perDay} per day`}
+      className={`card group flex h-full cursor-pointer overflow-hidden transition hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-lift active:translate-y-0 ${
         wide ? "flex-col sm:flex-row" : row ? "flex-row sm:flex-col" : "flex-col"
       }`}
     >
@@ -57,15 +59,15 @@ export default function VehicleCard({
       </div>
 
       <div className={`flex min-w-0 flex-1 flex-col ${compact ? "p-3.5" : wide ? "p-5 sm:justify-center sm:p-8" : "p-4 sm:p-5"}`}>
-        <h3 className={`font-semibold text-ink ${compact ? "text-sm" : wide ? "text-xl sm:text-2xl" : "text-base"}`}>
+        <h3 className={`font-semibold text-ink transition-colors group-hover:text-gold-deep ${compact ? "text-sm" : wide ? "text-xl sm:text-2xl" : "text-base"}`}>
           {v.name}
         </h3>
         <p className="mt-1 text-xs text-ink-muted">{specs.join(" • ")}</p>
 
         <p
-          className={`mt-2.5 flex flex-wrap items-baseline gap-x-4 gap-y-0.5 sm:mt-3 ${
-            compact ? "text-sm" : "text-[0.9375rem]"
-          }`}
+          className={`flex flex-wrap items-baseline gap-x-4 gap-y-0.5 ${
+            wide ? "mt-3" : "mt-auto pt-2.5 sm:pt-3"
+          } ${compact ? "text-sm" : "text-[0.9375rem]"}`}
         >
           <span>
             <span className="font-semibold text-gold-deep">${v.perDay}</span>
@@ -78,18 +80,7 @@ export default function VehicleCard({
             </span>
           )}
         </p>
-
-        <div className={`mt-auto ${compact ? "pt-3.5" : "pt-3 sm:pt-5"}`}>
-          {/* Opens the booking flow with this vehicle already chosen. */}
-          <Link
-            href={`/book/?vehicle=${v.slug}`}
-            className={`btn-gold w-full ${compact ? "text-xs" : ""}`}
-            aria-label={`Book the ${v.name}`}
-          >
-            Book Now
-          </Link>
-        </div>
       </div>
-    </article>
+    </Link>
   );
 }

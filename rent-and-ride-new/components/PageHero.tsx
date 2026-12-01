@@ -7,12 +7,14 @@ import { responsive, HERO_WIDTHS } from "@/lib/img";
  * white text over it.
  */
 export default function PageHero({
+  eyebrow,
   title,
   intro,
   image = PAGE_HERO,
   imagePosition = "center 75%",
   children,
 }: {
+  eyebrow?: string;
   title: React.ReactNode;
   intro?: string;
   image?: string;
@@ -39,6 +41,11 @@ export default function PageHero({
       {/* The top padding includes the 4.5rem header, which sits over the banner. */}
       <div className="container-x pb-12 pt-[7.5rem] md:pb-20 md:pt-[9.5rem] lg:pb-24 lg:pt-[10.5rem]">
         <div className="hero-intro max-w-xl">
+          {eyebrow && (
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold-line [text-shadow:0_1px_6px_rgba(0,0,0,0.45)]">
+              {eyebrow}
+            </p>
+          )}
           <h1 className="text-3xl font-semibold leading-tight tracking-tight text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.45)] md:text-[2.75rem]">
             {title}
           </h1>

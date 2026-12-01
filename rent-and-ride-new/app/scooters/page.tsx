@@ -1,46 +1,31 @@
 import PageHero from "@/components/PageHero";
-import SectionTabs from "@/components/SectionTabs";
 import VehicleBrowser from "@/components/VehicleBrowser";
 import RentalInfo from "@/components/RentalInfo";
-import { SCOOTERS, BIKES } from "@/data/vehicles";
-import type { SectionLink } from "@/lib/sections";
+import { SCOOTERS } from "@/data/vehicles";
 import { REAL } from "@/data/photos";
 
-// The old /bikes page forwards to #bikes here, so keep the ids stable.
-const SECTIONS: SectionLink[] = [
-  { id: "scooters", label: "Scooters", icon: "scooter" },
-  { id: "bikes", label: "Bikes", icon: "bike" },
-];
-
 export const metadata = {
-  title: "Scooter & Motorbike Rental in Weligama from $4/day — Rent & Ride",
+  title: "Scooter Rental in Weligama from $4/day — Rent & Ride",
   description:
-    "Rent a scooter from $4/day or a motorbike from $10/day in Weligama, with free helmets and help getting your Sri Lankan driving permit.",
+    "Rent a scooter in Weligama from $4/day — automatic, easy to ride, with free helmets and help getting your Sri Lankan driving permit.",
 };
 
-export default function ScootersAndBikesPage() {
+export default function ScootersPage() {
   return (
     <>
       <PageHero
-        title={<>Scooter &amp; Bike Rental<br />in Weligama</>}
-        intro="Explore Weligama, Mirissa and the South Coast on a reliable scooter or bike — and we'll sort out your driving permit too."
+        title={<>Scooter Rental<br />in Weligama</>}
+        intro="Automatic, easy-to-ride scooters for Weligama, Mirissa and the South Coast — with free helmets and permit help."
         image={REAL.shopSignScooter}
         imagePosition="center 38%"
       />
-      <SectionTabs sections={SECTIONS} />
       <VehicleBrowser
         id="scooters"
         title="Scooters"
         intro="Automatic, easy to ride, and perfect for the coast road."
         vehicles={SCOOTERS}
       />
-      <VehicleBrowser
-        id="bikes"
-        title="Bikes"
-        intro="More power for longer rides — Galle, the hill country, Yala."
-        vehicles={BIKES}
-      />
-      <RentalInfo noun="Ride" />
+      <RentalInfo noun="Scooter" />
     </>
   );
 }

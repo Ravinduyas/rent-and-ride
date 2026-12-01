@@ -7,34 +7,68 @@ export type Review = {
   source: "Google" | "Tripadvisor";
   when?: string;
   text: string;
+  /** Path under public/ (passed through lib/asset.ts). */
+  photo?: string;
+  photoAlt?: string;
+  /** CSS object-position to keep faces and vehicles framed when cropped. */
+  photoPosition?: string;
 };
 
-// Genuine guest reviews. Origin and date aren't recorded, so they're optional.
+// Genuine guest reviews with customer-submitted photos from Google Reviews.
 export const REVIEWS: Review[] = [
   {
     name: "Matilda O'Neill",
     source: "Google",
-    text: "Fantastic!! We could not recommend this business more!! The service was fast and reliable and they went above and beyond to accommodate me and my husband renting a tuk tuk. It was also the best condition tuk tuk of our trip. We even ended up having dinner with their lovely family. We felt very lucky to have decided to use this business as it was an absolute highlight of our trip.",
+    photo: "/reviews/matilda-oneill.webp",
+    photoAlt: "Matilda O'Neill and her husband riding in a blue tuk-tuk",
+    photoPosition: "center 35%",
+    text:
+      "Fantastic!! We could not recommend this business more!!\n\nThe service was fast and reliable and they went above and beyond to accommodate me and my husband renting a tuk tuk. It was also the best condition tuk tuk of our trip.\n\nWe even ended up having dinner with their lovely family. We felt very lucky to have decided to use this business as it was an absolute highlight of our trip.",
   },
   {
-    name: "Marion Portal",
+    name: "Alina Damirovna",
     source: "Google",
-    text: "We rented a Tuktuk for 5 days and I was a dreammmm! The family running the business is so lovely and very helpful, we could contact them at any given moment if there was a problem. They gave me a quick lesson to explain how the Tuktuk works, and then off we went! I 100% recommend this place. Thank you again !!!",
+    photo: "/reviews/alina-damirovna.webp",
+    photoAlt: "Alina Damirovna and her partner in helmets riding a scooter",
+    photoPosition: "center 58%",
+    text:
+      "It's a very nice place. The hosts are nice, friendly, sociable - it was nice to meet you. The hosts are always in touch. We rented a motorcycle for 6 days - we rode in Mirissa, Hikkaduwa, Gala. Renting a bike was the best decision! The bike is in good condition. The prices are very pleasant. If we're still here, we'll come for a bike.",
   },
   {
-    name: "Mohammed Pitolwala",
+    name: "Joel Cutinho",
     source: "Google",
-    text: "The scooter is great and the owner is so kind and friendly. We will definitely come back to rent from her. We highly recommend her to anyone.",
+    photo: "/reviews/joel-cutinho.webp",
+    photoAlt: "Joel Cutinho and his partner with their red TVS Ntorq scooter and helmet",
+    photoPosition: "center 30%",
+    text:
+      "Really helpful couple who run a very reliable and trustworthy bike rental business. The bike itself was very comfortable, reasonably priced. Kanishka was very flexible with the arrangement both in terms of documentation and schedule. Easy to coordinate with over WhatsApp. The vehicle itself was arranged in short notice. Genuinely very good people with a big heart. Thank you.",
   },
   {
-    name: "Tommi Lampila",
+    name: "Paul Drozd",
     source: "Google",
-    text: "Very good bike rental and good condition bike. Price is very reasonable. Owner is very good and friendly. Super service. Highly recommended!",
+    photo: "/reviews/paul-drozd.webp",
+    photoAlt: "Guest at a café stop with two motorbike helmets on the table",
+    photoPosition: "center 25%",
+    text:
+      "If you're looking to rent a scooter or a motorbike in Sri Lanka — this is the place.\n\nI first came to them just to rent a bike, but it quickly turned into something much more. Sachi and Varuna are not just running a business — they genuinely care about their customers.\n\nAny time I had an issue, they were ready to help immediately, even coming to wherever I was on the island. That level of support is honestly rare. They also helped me with tire changes, adjustments, and small upgrades to make the bike more comfortable for long rides.\n\nTheir prices are very fair, especially considering the level of service and support you get.\n\nBut what really makes this place special is the people. During my stay, we even traveled together and celebrated birthdays — by the end of my trip, they felt more like close friends than a rental service.\n\nSachi and Varuna are some of the kindest, most helpful and genuine people I met in Sri Lanka.\n\nHighly recommended.",
   },
   {
-    name: "Gary Siva",
+    name: "Sally McLeod",
     source: "Google",
-    text: "Kanishka was incredibly helpful and reliable when providing a scooter. The scooter was excellent and ran well also very reasonably priced. She and her husband were very friendly trustworthy. I’d highly recommend their service.",
+    photo: "/reviews/sally-mcleod.webp",
+    photoAlt: "Sally McLeod and friend smiling beside a red Bajaj RE tuk-tuk",
+    photoPosition: "center 30%",
+    text:
+      "Rent and Ride Weligama was wonderful with arranging service for us for a number of destinations throughout our trip to Sri Lanka! We rented a Tuk tuk for the day, also had a private driver for a day trip, and more! They are so accommodating and friendly, and will go out of their way to make sure you have an excellent day with complete satisfaction! Thank youuuu!!!!",
+  },
+  {
+    name: "Vebjørn Solberg",
+    source: "Google",
+    photo: "/reviews/vebjorn-solberg.webp",
+    photoAlt: "Vebjørn Solberg riding a scooter down a leafy road in Weligama",
+    photoPosition: "center 55%",
+    text:
+      "Very smooth! Good communication and good price. Very convenient with scooter in Weligama, and Rent & Ride made the whole process very easy.",
   },
 ];
 
@@ -49,7 +83,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Which vehicles can I rent, and what do they cost?",
-    a: `Scooters start at $${cheapest(SCOOTERS)} a day, bikes at $${cheapest(BIKES)} a day, and our tuk-tuk is $${TUKTUKS[0].perDay} a day. Renting by the week is cheaper than paying day by day. See the Rentals page for every model and price.`,
+    a: `Scooters start at $${cheapest(SCOOTERS)} a day, bikes at $${cheapest(BIKES)} a day, and our tuk-tuk is $${TUKTUKS[0].perDay} a day. Renting by the week is cheaper than paying day by day. See our Scooters, Bikes and Tuk-Tuks pages for every model and price.`,
   },
   {
     q: "How do I book?",

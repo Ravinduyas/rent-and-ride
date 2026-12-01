@@ -3,21 +3,23 @@ import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaClock, FaStar } from "react-i
 import { SiTripadvisor, SiGoogle } from "react-icons/si";
 import Logo from "./Logo";
 import Social from "./Social";
+import { TripadvisorBubbles } from "./ReviewCard";
 import { SITE } from "@/lib/site";
 
 const QUICK = [
   { label: "Home", href: "/" },
-  { label: "Scooters & Bikes", href: "/scooters" },
+  { label: "Scooters", href: "/scooters" },
+  { label: "Bikes", href: "/bikes" },
   { label: "About Us", href: "/about" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
 
 const SERVICES = [
-  { label: "Bike Rental", href: "/scooters/#bikes" },
+  { label: "Bike Rental", href: "/bikes" },
   { label: "Scooter Rental", href: "/scooters" },
   { label: "Tuk-Tuk Rental", href: "/three-wheelers" },
-  { label: "Driving Permit Assistance", href: "/driving-permit" },
+  { label: "Driving Permit Assistance", href: "/sri-lanka-driving-permit" },
   { label: "Pickup at Our Shop", href: "/contact" },
   { label: "24/7 Support", href: "/contact" },
   { label: "Free Helmets", href: "/scooters" },
@@ -115,7 +117,7 @@ export default function Footer() {
             </a>
             <a href={SITE.reviews.tripadvisor} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 hover:text-white lg:min-h-0">
               <SiTripadvisor className="text-[#34E0A1]" size={16} /> Tripadvisor
-              <Stars />
+              <TripadvisorBubbles size="sm" tone="light" />
             </a>
           </div>
         </div>

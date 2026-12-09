@@ -3,7 +3,14 @@ import { FaHelmetSafety } from "react-icons/fa6";
 import { HiCheckCircle } from "react-icons/hi";
 
 /** Free-helmet banner and the three info cards below a vehicle grid. */
-export default function RentalInfo({ noun = "Scooter" }: { noun?: string }) {
+export default function RentalInfo({
+  noun = "Scooter",
+  bannerOnly = false,
+}: {
+  noun?: string;
+  /** Show just the free-helmet banner, for pages with their own info sections. */
+  bannerOnly?: boolean;
+}) {
   return (
     <section className="container-x pb-16 md:pb-20">
       <div data-reveal="zoom" className="flex items-center gap-5 rounded-2xl border border-gold-line bg-gradient-to-r from-gold-soft to-white px-6 py-6 md:px-10">
@@ -16,7 +23,7 @@ export default function RentalInfo({ noun = "Scooter" }: { noun?: string }) {
         </div>
       </div>
 
-      <div data-reveal-stagger className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+      {!bannerOnly && <div data-reveal-stagger className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
         <InfoCard title={`Why Rent a ${noun}?`} items={["Save time & money", "Easy to ride", "Perfect for exploring"]} />
         <InfoCard
           title="Rental Includes"
@@ -31,7 +38,7 @@ export default function RentalInfo({ noun = "Scooter" }: { noun?: string }) {
             Contact Us
           </Link>
         </div>
-      </div>
+      </div>}
     </section>
   );
 }

@@ -109,6 +109,9 @@ export const REAL = {
   motorbikeByTheSea: "/photos/motorbike-by-the-sea",
   /** Two friends by a blue tuk-tuk outside the shop sign. */
   shopTuktukFriends: "/photos/shop-tuktuk-friends",
+  /** Couple's selfie with a green Bajaj RE tuk-tuk on a leafy lane. A single
+   *  900px JPEG (no WebP size variants), so it is referenced with its extension. */
+  tuktukGreenCouple: "/photos/tuktuk-green-couple.jpg",
 
   // Home hero slideshow (three photos taken outside the shop, by its sign).
   /** Three friends laughing beside a blue tuk-tuk and the Rent & Ride sign. */

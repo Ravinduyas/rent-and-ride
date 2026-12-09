@@ -9,6 +9,7 @@ import {
 import PageHero from "@/components/PageHero";
 import PermitSection from "@/components/PermitSection";
 import FaqList from "@/components/FaqList";
+import StillHaveQuestions from "@/components/StillHaveQuestions";
 import { FAQS } from "@/data/content";
 import { REAL } from "@/data/photos";
 import { asset } from "@/lib/asset";
@@ -21,8 +22,8 @@ export const metadata = {
     "Get assistance arranging your Sri Lankan temporary driving permit. Find out the required documents, application process and how to get started with Rent & Ride Weligama.",
 };
 
-// The questions about licences and permits, from the main FAQ list.
-const PERMIT_FAQS = FAQS.filter((f) => /licen|permit/i.test(f.q));
+// The driving permit questions, from the main FAQ list.
+const PERMIT_FAQS = FAQS.filter((f) => f.topic === "permit");
 
 type DocKey = "photo" | "passport" | "idp";
 
@@ -308,7 +309,7 @@ export default function SriLankaDrivingPermitPage() {
         <div className="container-x">
           <div data-reveal>
             <p className="eyebrow">Real Travelers</p>
-            <h2 className="h-section mt-2">Permits Issued at Our Shop</h2>
+            <h2 className="h-section mt-2">Get Your Sri Lanka Driving Permit with Us</h2>
             <p className="lead mt-1 max-w-xl">
               International riders collecting their Sri Lankan driving permits right here in Weligama.
             </p>
@@ -345,6 +346,7 @@ export default function SriLankaDrivingPermitPage() {
             <div className="mt-6">
               <FaqList items={PERMIT_FAQS} />
             </div>
+            <StillHaveQuestions className="mt-8" />
           </div>
         </section>
       )}

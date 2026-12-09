@@ -53,6 +53,10 @@ export function srcSet(url: string, widths: number[]): string {
 
 /** Props for a responsive <img>: pass the widths to offer and a sizes hint. */
 export function responsive(url: string, widths: number[], sizes: string) {
+  // A single ready-made file ("/photos/name.jpg"), with no size variants.
+  if (isLocal(url) && /\.(?:jpe?g|png|webp|avif)$/i.test(url)) {
+    return { src: asset(url), srcSet: undefined, sizes: undefined };
+  }
   return {
     src: withWidth(url, widths[widths.length - 1]),
     srcSet: srcSet(url, widths),

@@ -5,5 +5,5 @@ import MovedTo from "@/components/MovedTo";
 export const metadata = { robots: { index: false } };
 
 export default function Page() {
-  return <MovedTo href="/scooters/" label="Rentals" />;
+  return <MovedTo href="/scooter-rental-weligama/" label="Rentals" />;
 }

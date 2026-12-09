@@ -45,6 +45,14 @@ const caveat = localFont({
   fallback: ["cursive"],
 });
 
+// Rounded script for the home hero slogan.
+const pacifico = localFont({
+  src: [{ path: "./fonts/pacifico-400.woff2", weight: "400", style: "normal" }],
+  variable: "--font-pacifico",
+  display: "swap",
+  fallback: ["cursive"],
+});
+
 export const metadata: Metadata = {
   title: "Rent & Ride Weligama — Scooter & Bike Rental",
   description:
@@ -67,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // to <html> before React hydrates.
     <html
       lang="en"
-      className={`${poppins.variable} ${playfair.variable} ${caveat.variable}`}
+      className={`${poppins.variable} ${playfair.variable} ${caveat.variable} ${pacifico.variable}`}
       suppressHydrationWarning
     >
       <head>

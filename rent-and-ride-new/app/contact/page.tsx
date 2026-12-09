@@ -1,7 +1,7 @@
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaClock } from "react-icons/fa";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
-import Social from "@/components/Social";
+import ServiceAreaMap from "@/components/ServiceAreaMap";import Social from "@/components/Social";
 import { SITE } from "@/lib/site";
 import { REAL } from "@/data/photos";
 
@@ -38,7 +38,7 @@ export default function ContactPage() {
             {details.map(({ Icon, lines, href }) => {
               const body = (
                 <>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold-soft text-gold">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold-soft text-[#D9BE6C]">
                     <Icon size={15} />
                   </span>
                   <span className="text-sm leading-6 text-ink-soft">
@@ -86,6 +86,30 @@ export default function ContactPage() {
               referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
+        </div>
+      </section>
+
+      {/* Service areas: the towns we cover, with a map of that stretch of coast. */}
+      <section className="container-x pb-12 md:pb-20">
+        <div data-reveal className="card grid gap-6 overflow-hidden p-6 md:p-8 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+          <div>
+            <h2 className="h-section">Service Areas</h2>
+            <p className="lead mt-2">
+              We serve riders all along the South Coast, from Ahangama to Mirissa.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {SITE.serviceAreas.map(({ name: town }) => (
+                <li
+                  key={town}
+                  className="flex items-center gap-2 rounded-full border border-gold-line bg-gold-soft px-4 py-2 text-sm font-medium text-ink"
+                >
+                  <FaMapMarkerAlt className="text-[#D9BE6C]" size={13} />
+                  {town}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ServiceAreaMap places={SITE.serviceAreas} mapsUrl={SITE.mapsUrl} className="rounded-xl border border-line" />
         </div>
       </section>
     </>

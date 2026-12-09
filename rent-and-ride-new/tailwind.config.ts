@@ -14,8 +14,7 @@ const config: Config = {
         // Warm white + antique gold, after the 2026 redesign mockup.
         gold: {
           DEFAULT: "#A6852E",
-          deep: "#8A6D22",
-          soft: "#F5EFDF",
+          deep: "#8A6D22",          soft: "#F5EFDF",
           line: "#E6D9B5",
         },
         ink: {
@@ -32,6 +31,7 @@ const config: Config = {
         sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
         serif: ["var(--font-playfair)", "Georgia", "serif"],
         script: ["var(--font-caveat)", "cursive"],
+        slogan: ["var(--font-pacifico)", "cursive"],
       },
       maxWidth: {
         container: "77.5rem",

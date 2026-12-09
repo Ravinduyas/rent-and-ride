@@ -36,7 +36,16 @@ export default function FaqList({ items }: { items: Faq[] }) {
                 visibility:hidden, so they're skipped by Tab and screen readers. */}
             <div id={id} role="region" aria-label={f.q} className={`faq-panel ${isOpen ? "is-open" : ""}`}>
               <div>
-                <p className="px-5 pb-5 text-[0.8125rem] leading-6 text-ink-muted">{f.a}</p>
+                <div className="px-5 pb-5 text-[0.8125rem] leading-6 text-ink-muted">
+                  <p>{f.a}</p>
+                  {f.list && (
+                    <ul className="mt-1 list-disc space-y-0.5 pl-5">
+                      {f.list.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
             </div>
           </li>

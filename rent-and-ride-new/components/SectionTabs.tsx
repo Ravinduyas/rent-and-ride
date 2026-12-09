@@ -43,7 +43,7 @@ export default function SectionTabs({ sections }: { sections: SectionLink[] }) {
   return (
     <nav
       aria-label="On this page"
-      className="sticky top-[4.5rem] z-30 border-b border-line bg-white/95 backdrop-blur"
+      className="sticky top-[7rem] z-30 lg:top-[4.5rem] border-b border-line bg-white/95 backdrop-blur"
     >
       {/* Phones: equal-width tabs, icon stacked over a short label, so all
           four fit even at 320px. Wider screens: natural-width pills. */}

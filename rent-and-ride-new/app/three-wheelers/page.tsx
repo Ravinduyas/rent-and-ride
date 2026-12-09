@@ -1,26 +1,9 @@
-import PageHero from "@/components/PageHero";
-import VehicleBrowser from "@/components/VehicleBrowser";
-import RentalInfo from "@/components/RentalInfo";
-import { TUKTUKS } from "@/data/vehicles";
-import { REAL } from "@/data/photos";
+import MovedTo from "@/components/MovedTo";
 
-export const metadata = {
-  title: "Tuk-Tuk Rental in Weligama for $28/day — Rent & Ride",
-  description:
-    "Rent a tuk-tuk in Weligama for $28/day. Seats three, with free helmets and help getting your Sri Lankan driving permit.",
-};
+// The Tuk-Tuks page moved to /tuk-tuk-rental-weligama/. This route stays so
+// old links and bookmarks keep working.
+export const metadata = { robots: { index: false } };
 
-export default function ThreeWheelersPage() {
-  return (
-    <>
-      <PageHero
-        title={<>Tuk-Tuk Rental<br />in Weligama</>}
-        intro="The Bajaj RE 4S — seats three, shade from the sun, and the local way to get around."
-        image={REAL.tuktukHillRoadWide}
-        imagePosition="center 52%"
-      />
-      <VehicleBrowser id="tuktuks" title="Tuk-Tuks" vehicles={TUKTUKS} />
-      <RentalInfo noun="Tuk-Tuk" />
-    </>
-  );
+export default function Page() {
+  return <MovedTo href="/tuk-tuk-rental-weligama/" label="Tuk-Tuk Rental" />;
 }

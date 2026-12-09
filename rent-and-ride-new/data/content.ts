@@ -72,15 +72,18 @@ export const REVIEWS: Review[] = [
   },
 ];
 
-export type Faq = { q: string; a: string };
+export type Faq = {
+  q: string;
+  a: string;
+  /** Optional bullet points shown under the answer. */
+  list?: string[];
+  /** "permit" questions also appear on the Driving Permit page. */
+  topic?: "permit";
+};
 
 const cheapest = (list: { perDay: number }[]) => Math.min(...list.map((v) => v.perDay));
 
 export const FAQS: Faq[] = [
-  {
-    q: "Do I need a driving license?",
-    a: "Yes. You need a valid licence from your home country that covers motorcycles, plus a Sri Lankan recognition permit. We can arrange the permit for you — see our Driving Permit page.",
-  },
   {
     q: "Which vehicles can I rent, and what do they cost?",
     a: `Scooters start at $${cheapest(SCOOTERS)} a day, bikes at $${cheapest(BIKES)} a day, and our tuk-tuk is $${TUKTUKS[0].perDay} a day. Renting by the week is cheaper than paying day by day. See our Scooters, Bikes and Tuk-Tuks pages for every model and price.`,
@@ -102,10 +105,6 @@ export const FAQS: Faq[] = [
     a: "Of course. Weekly rates are cheaper than paying day by day, and we offer monthly prices too. Message us with your dates.",
   },
   {
-    q: "Do you provide driving permit assistance?",
-    a: "Yes. Send us a copy of your licence and passport and we'll handle the paperwork for the Sri Lankan permit.",
-  },
-  {
     q: "Can I rent a tuk-tuk?",
     a: "Yes. Our Bajaj RE 4S seats three people and is a great way to see the south coast with friends or family. Message us on WhatsApp and we'll tell you what licence you need and arrange a time to collect it.",
   },
@@ -116,6 +115,59 @@ export const FAQS: Faq[] = [
   {
     q: "What happens if the bike gets damaged?",
     a: "Call or WhatsApp us straight away. For breakdowns we'll come to you; for damage we'll assess it together with you, honestly and on the spot.",
+  },
+
+  // Sri Lankan driving permit (also shown on the Driving Permit page).
+  {
+    topic: "permit",
+    q: "Do tourists need a Sri Lankan driving permit to drive in Sri Lanka?",
+    a: "Yes. Foreign visitors must have valid driving authorization recognised by the relevant Sri Lankan authorities. An International Driving Permit (IDP) alone does not automatically authorize you to drive every vehicle category in Sri Lanka.",
+  },
+  {
+    topic: "permit",
+    q: "Can I arrange my Sri Lankan driving permit before arriving in Sri Lanka?",
+    a: "Yes. You can contact us before your arrival and we can help arrange the application process in advance. Simply send us clear photos of the required documents.",
+  },
+  {
+    topic: "permit",
+    q: "What documents are required to arrange the permit?",
+    a: "We generally require clear photos of the following documents:",
+    list: ["Your passport", "Your International Driving Permit (IDP)", "A recent passport-style photograph"],
+  },
+  {
+    topic: "permit",
+    q: "Do I need to send physical copies of my documents?",
+    a: "No physical document copies are required for the initial application process. You can send us clear digital photos of your required documents.",
+  },
+  {
+    topic: "permit",
+    q: "How long does it take to get the driving permit?",
+    a: "We aim to make the process as quick and convenient as possible. Once your permit has been approved and officially issued, we provide your digital copy on the same day.",
+  },
+  {
+    topic: "permit",
+    q: "Can I receive my driving permit digitally?",
+    a: "Yes. Once your permit has been approved and issued, we can provide you with a digital copy, making it convenient to access your permit.",
+  },
+  {
+    topic: "permit",
+    q: "Can I drive a scooter, motorcycle or tuk-tuk with my permit?",
+    a: "Driving authorization depends on the vehicle categories approved under your Sri Lankan driving permit and the relevant requirements. Contact us with your existing driving licence and IDP details so we can help you understand the applicable requirements.",
+  },
+  {
+    topic: "permit",
+    q: "How much does it cost to arrange a Sri Lankan driving permit?",
+    a: "The total cost includes the applicable government fee and our service arrangement fee. Contact us on WhatsApp for the latest pricing and payment details.",
+  },
+  {
+    topic: "permit",
+    q: "Can you help me if I already have an International Driving Permit?",
+    a: "Yes. We can help you understand whether your existing International Driving Permit meets the requirements and assist with the necessary Sri Lankan driving authorization process.",
+  },
+  {
+    topic: "permit",
+    q: "How can I apply for a Sri Lankan driving permit?",
+    a: "Simply contact us through WhatsApp. Send us the required document photos, and we will guide you through the application process and explain the next steps.",
   },
 ];
 
@@ -133,13 +185,15 @@ export const GALLERY = [
 ];
 
 /** Home "Follow Our Journey" grid: the gallery plus four more, so wide screens
- *  fill six columns by two rows. */
+ *  fill six columns by two rows. The green tuk-tuk selfie goes second, so it
+ *  is among the six that phones show. */
 export const HOME_GALLERY = [
-  ...GALLERY,
+  GALLERY[0],
+  { src: REAL.tuktukGreenCouple, alt: "A couple's selfie with a green tuk-tuk on a leafy lane" },
+  ...GALLERY.slice(1),
   { src: REAL.tuktukBeachFriends, alt: "Three friends posing with a blue tuk-tuk on the beach" },
   { src: REAL.coastSelfie, alt: "A rider's selfie with a red scooter on a coastal path" },
   { src: REAL.ntorqRiders, alt: "Two riders on scooters, a grey TVS Ntorq in front" },
-  { src: REAL.scooterByTheSea, alt: "A red scooter parked under a tree by the sea" },
 ];
 
 /**

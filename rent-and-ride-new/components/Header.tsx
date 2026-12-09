@@ -21,9 +21,9 @@ import { NAV, SITE, whatsappLink } from "@/lib/site";
 // Icons for the phone menu, by link.
 const NAV_ICONS: Record<string, typeof HiOutlineHome> = {
   "/": HiOutlineHome,
-  "/scooters": MdElectricScooter,
-  "/bikes": MdTwoWheeler,
-  "/three-wheelers": MdElectricRickshaw,
+  "/scooter-rental-weligama": MdElectricScooter,
+  "/bike-rental-weligama": MdTwoWheeler,
+  "/tuk-tuk-rental-weligama": MdElectricRickshaw,
   "/sri-lanka-driving-permit": HiOutlineIdentification,
   "/about": HiOutlineInformationCircle,
   "/reviews": HiOutlineStar,
@@ -34,7 +34,10 @@ const NAV_ICONS: Record<string, typeof HiOutlineHome> = {
 // Pages that open with a photo banner: there the header starts out
 // see-through over the photo and turns solid white once the page scrolls.
 // "/" is the home hero; the rest use PageHero (dark photo, white text).
-const OVER_PHOTO = ["/", "/about", "/contact", "/faq", "/reviews", "/scooters", "/bikes", "/three-wheelers", "/sri-lanka-driving-permit"];
+const OVER_PHOTO = ["/", "/about", "/contact", "/faq", "/reviews", "/scooter-rental-weligama", "/bike-rental-weligama", "/tuk-tuk-rental-weligama", "/sri-lanka-driving-permit"];
+
+// Links shown in their own row under the bar on phones and tablets.
+const QUICK_LINKS = ["/scooter-rental-weligama", "/bike-rental-weligama", "/tuk-tuk-rental-weligama", "/sri-lanka-driving-permit"];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -87,8 +90,9 @@ export default function Header() {
     <>
     {/* Fixed rather than sticky, so it stays pinned in every browser whatever
         its parents do. Photo pages slide their banner up under it; every other
-        page gets this spacer to keep its 4.5rem in the page flow. */}
-    {!overPhoto && <div aria-hidden className="h-[4.5rem]" />}
+        page gets this spacer to keep the header's height in the page flow
+        (7rem with the quick-links row below desktop, 4.5rem on desktop). */}
+    {!overPhoto && <div aria-hidden className="h-[7rem] lg:h-[4.5rem]" />}
     <header
       data-clear={clear || undefined}
       className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
@@ -133,8 +137,9 @@ export default function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          {/* On every screen size, except on the booking page itself. */}
-          {!isActive("/book") && (
+          {/* On every screen size, except on the booking page itself and the
+              home page, where the button sits in the hero instead. */}
+          {!isActive("/book") && !isHome && (
             <Link
               href="/book"
               className="btn-gold min-h-10 px-3.5 text-[0.8125rem] min-[400px]:px-4 sm:text-sm"
@@ -167,6 +172,33 @@ export default function Header() {
         </div>
       </div>
 
+      {/* Phones and tablets: the vehicle pages and the driving permit get their
+          own row under the bar, so they are one tap away without the menu. */}
+      <nav
+        aria-label="Quick links"
+        className={`border-t transition-colors duration-300 lg:hidden ${clear ? "border-white/20" : "border-line/70"}`}
+      >
+        <ul className="container-x flex h-10 items-center justify-between gap-1 min-[480px]:justify-around">
+          {NAV.filter((item) => QUICK_LINKS.includes(item.href)).map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                className={`flex h-10 items-center whitespace-nowrap px-1 text-[0.8125rem] font-medium transition min-[400px]:px-2 sm:text-sm ${
+                  isActive(item.href)
+                    ? `font-semibold underline decoration-gold decoration-2 underline-offset-[6px] ${clear ? "text-white" : "text-gold-deep"}`
+                    : clear
+                      ? "text-white/90 [text-shadow:0_1px_6px_rgba(0,0,0,0.35)] hover:text-white"
+                      : "text-ink-soft hover:text-gold-deep"
+                }`}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       {open && (
         <>
           {/* Dims the page below; tapping it closes the menu. (Absolute, not
@@ -182,7 +214,7 @@ export default function Header() {
           <nav
             id="mobile-nav"
             aria-label="Mobile"
-            className="mobile-nav absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto rounded-b-3xl border-t border-line bg-white shadow-[0_24px_48px_-24px_rgba(20,23,26,0.45)] lg:hidden"
+            className="mobile-nav absolute inset-x-0 top-full max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-b-3xl border-t border-line bg-white shadow-[0_24px_48px_-24px_rgba(20,23,26,0.45)] lg:hidden"
           >
             <ul className="container-x py-2 sm:grid sm:grid-cols-2 sm:gap-x-3">
               {NAV.map((item, i) => {

@@ -12,10 +12,11 @@ import { SHORTS, YOUTUBE_SHORTS } from "@/data/shorts";
 import { TripadvisorBubbles } from "@/components/ReviewCard";
 import ReviewSlider from "@/components/ReviewSlider";
 import ReviewDeck from "@/components/ReviewDeck";
-import Social from "@/components/Social";
+import SocialCards from "@/components/SocialCards";
 import { FEATURED } from "@/data/vehicles";
 import { REVIEWS, HOME_GALLERY, HERO_SLIDES } from "@/data/content";
 import HeroSlider from "@/components/HeroSlider";
+import DroneVideos from "@/components/DroneVideos";
 import { REAL } from "@/data/photos";
 import { SITE } from "@/lib/site";
 import { responsive, CARD_WIDTHS } from "@/lib/img";
@@ -48,7 +49,7 @@ export default function Home() {
           <p
             aria-hidden
             // Top right is open sky in this photo, clear of the rider.
-            className="pointer-events-none absolute right-4 top-[5.5rem] rotate-[-6deg] text-right font-script text-[1.5rem] leading-[0.95] text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] sm:right-8 sm:top-24 sm:text-3xl lg:hidden"
+            className="pointer-events-none absolute right-4 top-[8rem] rotate-[-6deg] text-right font-slogan text-[1.375rem] leading-[1.1] text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] sm:right-8 sm:top-[8.5rem] sm:text-3xl lg:hidden"
           >
             Your next adventure
             <br />
@@ -60,7 +61,7 @@ export default function Home() {
             leaving room at the bottom for the overlapping feature strip. */}
         <div className="container-x relative pb-16 pt-1 sm:pb-24 sm:pt-4 md:pb-28 lg:flex lg:flex-1 lg:items-center lg:pb-24 lg:pt-[7rem]">
           <div data-reveal="right" style={{ "--reveal-delay": "600ms" } as React.CSSProperties} className="pointer-events-none absolute right-8 top-28 hidden 2xl:block">
-            <p className="rotate-[-6deg] font-script text-4xl leading-none text-white drop-shadow-md">
+            <p className="rotate-[-6deg] font-slogan text-[2rem] leading-[1.1] text-white drop-shadow-md">
               Your next
               <br />
               adventure
@@ -83,6 +84,9 @@ export default function Home() {
               Choose from our range of well-maintained Vehicles and friendly Local support to
               make your journey across the island more convenient.
             </p>
+            <Link href="/book" className="btn-gold mt-5 min-h-12 px-6 sm:mt-6">
+              Book Now <HiArrowRight size={18} />
+            </Link>
           </div>
         </div>
       </section>
@@ -131,6 +135,20 @@ export default function Home() {
         </ul>
       </section>
 
+      {/* Drone footage of the coast */}
+      <section className="container-x pt-12 md:pt-20">
+        <div data-reveal>
+          <p className="eyebrow">Drone footage</p>
+          <h2 className="h-section mt-1">Real Adventures, Real Experiences</h2>
+          <p className="lead mt-1 hidden sm:block">
+            Beaches, bays and coastal roads around Weligama — all within easy reach of our shop.
+          </p>
+        </div>
+        <div className="mt-6 md:mt-8">
+          <DroneVideos />
+        </div>
+      </section>
+
       {/* Featured vehicles */}
       <section className="container-x py-12 md:py-20">
         <div data-reveal className="flex flex-wrap items-end justify-between gap-3">
@@ -141,13 +159,13 @@ export default function Home() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-gold-deep">
-            <Link href="/scooters" className="inline-flex min-h-11 items-center gap-1 hover:underline">
+            <Link href="/scooter-rental-weligama" className="inline-flex min-h-11 items-center gap-1 hover:underline">
               Scooters <HiArrowRight />
             </Link>
-            <Link href="/bikes" className="inline-flex min-h-11 items-center gap-1 hover:underline">
+            <Link href="/bike-rental-weligama" className="inline-flex min-h-11 items-center gap-1 hover:underline">
               Bikes <HiArrowRight />
             </Link>
-            <Link href="/three-wheelers" className="inline-flex min-h-11 items-center gap-1 hover:underline">
+            <Link href="/tuk-tuk-rental-weligama" className="inline-flex min-h-11 items-center gap-1 hover:underline">
               Tuk-Tuks <HiArrowRight />
             </Link>
           </div>
@@ -176,7 +194,7 @@ export default function Home() {
             <h2 className="text-2xl font-semibold md:text-3xl">Explore the South Coast</h2>
             <p className="mt-3 text-sm leading-7 text-white/85">
               Discover beautiful beaches scenic coastal roads and local attractions in
-              Weligama, Mirissa and Ahangama. Enjoy the freedom to explore these beautiful
+              Weligama, Mirissa, Midigama and Ahangama. Enjoy the freedom to explore these beautiful
               destinations at your own pace.
             </p>
             <Link href="/about" className="btn-gold mt-6">
@@ -250,15 +268,16 @@ export default function Home() {
       {/* Follow our journey */}
       <section className="bg-white py-12 md:py-20">
         <div className="container-x">
-          <div data-reveal className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="h-section">Follow Our Journey</h2>
-              <p className="lead mt-1">See real moments, travelers, and more.</p>
-            </div>
-            <Social />
+          <div data-reveal>
+            <h2 className="h-section">Follow Our Journey</h2>
+            <p className="lead mt-1">See real moments, travelers, and more.</p>
           </div>
 
-          <ul data-reveal-stagger className="mt-6 grid grid-cols-3 gap-2 sm:mt-8 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6">
+          <div className="mt-6 sm:mt-8">
+            <SocialCards />
+          </div>
+
+          <ul data-reveal-stagger className="mt-8 grid grid-cols-3 gap-2 sm:mt-10 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6">
             {HOME_GALLERY.map((g, i) => (
               // Always two even rows: six on phones (3 across), eight on tablets (4
               // across), twelve from lg up (6 across).

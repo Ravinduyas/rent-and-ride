@@ -1,33 +1,50 @@
 import Link from "next/link";
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaClock, FaStar } from "react-icons/fa";
 import { SiTripadvisor, SiGoogle } from "react-icons/si";
+import {
+  HiOutlineHome,
+  HiOutlineInformationCircle,
+  HiOutlineQuestionMarkCircle,
+  HiOutlinePhone,
+  HiOutlineIdentification,
+} from "react-icons/hi";
+import {
+  MdElectricScooter,
+  MdTwoWheeler,
+  MdElectricRickshaw,
+  MdOutlineStorefront,
+  MdOutlineSupportAgent,
+} from "react-icons/md";
+import { FaHelmetSafety } from "react-icons/fa6";
 import Logo from "./Logo";
 import Social from "./Social";
 import { TripadvisorBubbles } from "./ReviewCard";
 import { SITE } from "@/lib/site";
 
 const QUICK = [
-  { label: "Home", href: "/" },
-  { label: "Scooters", href: "/scooters" },
-  { label: "Bikes", href: "/bikes" },
-  { label: "About Us", href: "/about" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", href: "/", Icon: HiOutlineHome },
+  { label: "Scooters", href: "/scooter-rental-weligama", Icon: MdElectricScooter },
+  { label: "Bikes", href: "/bike-rental-weligama", Icon: MdTwoWheeler },
+  { label: "About Us", href: "/about", Icon: HiOutlineInformationCircle },
+  { label: "FAQ", href: "/faq", Icon: HiOutlineQuestionMarkCircle },
+  { label: "Contact", href: "/contact", Icon: HiOutlinePhone },
 ];
 
 const SERVICES = [
-  { label: "Bike Rental", href: "/bikes" },
-  { label: "Scooter Rental", href: "/scooters" },
-  { label: "Tuk-Tuk Rental", href: "/three-wheelers" },
-  { label: "Driving Permit Assistance", href: "/sri-lanka-driving-permit" },
-  { label: "Pickup at Our Shop", href: "/contact" },
-  { label: "24/7 Support", href: "/contact" },
-  { label: "Free Helmets", href: "/scooters" },
+  { label: "Bike Rental", href: "/bike-rental-weligama", Icon: MdTwoWheeler },
+  { label: "Scooter Rental", href: "/scooter-rental-weligama", Icon: MdElectricScooter },
+  { label: "Tuk-Tuk Rental", href: "/tuk-tuk-rental-weligama", Icon: MdElectricRickshaw },
+  { label: "Driving Permit Assistance", href: "/sri-lanka-driving-permit", Icon: HiOutlineIdentification },
+  { label: "Pickup at Our Shop", href: "/contact", Icon: MdOutlineStorefront },
+  { label: "24/7 Support", href: "/contact", Icon: MdOutlineSupportAgent },
+  { label: "Free Helmets", href: "/scooter-rental-weligama", Icon: FaHelmetSafety },
 ];
 
 const HEAD = "text-sm font-semibold text-white";
 // 44px tall on touch screens, tighter where there's a mouse.
-const LINK = "inline-flex min-h-11 items-center text-sm text-white/60 transition hover:text-gold lg:min-h-8 lg:text-[0.8125rem]";
+const LINK = "group inline-flex min-h-11 items-center gap-2.5 text-sm text-white/60 transition hover:text-gold lg:min-h-8 lg:text-[0.8125rem]";
+/** Light gold icon before each footer link; grows a touch on hover. */
+const ICON = "shrink-0 text-[#D9BE6C] transition-transform duration-200 group-hover:scale-110";
 
 export default function Footer() {
   // Bottom padding on phones keeps the last line clear of the floating
@@ -38,7 +55,7 @@ export default function Footer() {
         <div className="col-span-2 md:col-span-4 lg:col-span-1">
           <Logo tone="light" />
           <p className="mt-5 max-w-[230px] text-[0.8125rem] leading-6 text-white/60">
-            Scooter and bike rentals in Weligama, Mirissa and Ahangama.
+            Scooter and bike rentals in Weligama, Mirissa, Midigama and Ahangama.
           </p>
           <Social size="sm" className="mt-5" />
         </div>
@@ -48,7 +65,7 @@ export default function Footer() {
           <ul className="mt-3">
             {QUICK.map((l) => (
               <li key={l.label}>
-                <Link href={l.href} className={LINK}>{l.label}</Link>
+                <Link href={l.href} className={LINK}><l.Icon aria-hidden size={15} className={ICON} />{l.label}</Link>
               </li>
             ))}
           </ul>
@@ -59,7 +76,7 @@ export default function Footer() {
           <ul className="mt-3">
             {SERVICES.map((l) => (
               <li key={l.label}>
-                <Link href={l.href} className={LINK}>{l.label}</Link>
+                <Link href={l.href} className={LINK}><l.Icon aria-hidden size={15} className={ICON} />{l.label}</Link>
               </li>
             ))}
           </ul>
@@ -69,19 +86,19 @@ export default function Footer() {
           <h3 className={HEAD}>Contact Info</h3>
           <ul className="mt-4 space-y-3 text-[0.8125rem] text-white/60">
             <li className="flex gap-3">
-              <FaPhoneAlt className="mt-1 shrink-0 text-gold" size={12} />
+              <FaPhoneAlt className="mt-1 shrink-0 text-[#D9BE6C]" size={12} />
               <a href={SITE.phoneHref} className="-my-3 inline-block py-3 hover:text-gold lg:my-0 lg:py-0">
                 {SITE.phoneDisplay} (WhatsApp)
               </a>
             </li>
             <li className="flex gap-3">
-              <FaEnvelope className="mt-1 shrink-0 text-gold" size={12} />
+              <FaEnvelope className="mt-1 shrink-0 text-[#D9BE6C]" size={12} />
               <a href={`mailto:${SITE.email}`} className="-my-3 inline-block break-all py-3 hover:text-gold lg:my-0 lg:py-0">
                 {SITE.email}
               </a>
             </li>
             <li className="flex gap-3">
-              <FaMapMarkerAlt className="mt-1 shrink-0 text-gold" size={12} />
+              <FaMapMarkerAlt className="mt-1 shrink-0 text-[#D9BE6C]" size={12} />
               <a
                 href={SITE.mapsUrl}
                 target="_blank"
@@ -92,7 +109,7 @@ export default function Footer() {
               </a>
             </li>
             <li className="flex gap-3">
-              <FaClock className="mt-1 shrink-0 text-gold" size={12} />
+              <FaClock className="mt-1 shrink-0 text-[#D9BE6C]" size={12} />
               <span>{SITE.hours} · {SITE.hoursNote}</span>
             </li>
           </ul>

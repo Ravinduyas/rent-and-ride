@@ -24,13 +24,13 @@ export default function TukTukRentalPage() {
       plural="tuk-tuks"
       heroTitle={<>Tuk-Tuk Rental<br />in Weligama</>}
       heroIntro="Looking for a tuk-tuk rental in Weligama? We offer a reliable, well-maintained tuk-tuk at an affordable price, making it easy to explore the beautiful south coast of Sri Lanka. Book your tuk-tuk and enjoy a convenient way to get around during your stay."
-      heroImage={REAL.tuktukHillRoadWide}
-      heroPosition="center 52%"
+      heroImage={REAL.tuktukGreenCouple}
+      heroPosition="center 38%"
       vehicles={TUKTUKS}
       longTermPhoto={{ src: REAL.tuktukGarden, alt: "Two friends with a blue tuk-tuk on a garden lawn", position: "center 30%" }}
       nearbyPhotos={[
         { src: REAL.tuktukBeachTrio, alt: "Three friends with a blue tuk-tuk on a sandy beach" },
-        { src: REAL.tuktukGreenCouple, alt: "A couple's selfie with a green tuk-tuk on a leafy lane", position: "center 40%" },
+        { src: REAL.tuktukTempleGate, alt: "A rider leaning out of a blue tuk-tuk in front of a temple gate", position: "center 75%" },
       ]}
       permitPhoto={{
         src: "/permit/permit-dmt.jpg",

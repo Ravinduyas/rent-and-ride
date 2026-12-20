@@ -42,14 +42,14 @@ export default function Home() {
             hero fits the screen exactly.
             Desktop: the photo fills the right ~62% behind the layout and
             dissolves into the white behind the heading. Masks: globals.css. */}
-        <div className="hero-photo relative min-h-[17rem] flex-1 sm:min-h-[26rem] md:min-h-[32rem] overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:-z-20 lg:min-h-0 lg:w-[62%] lg:flex-none">
+        <div className="hero-photo relative min-h-[26rem] flex-1 md:min-h-[32rem] overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:-z-20 lg:min-h-0 lg:w-[62%] lg:flex-none">
           {/* Crossfading slideshow: the first photo is in the page from the
               start; the others load once the page has settled. */}
           <HeroSlider slides={HERO_SLIDES} />
           <p
             aria-hidden
-            // Top right is open sky in this photo, clear of the rider.
-            className="pointer-events-none absolute right-4 top-[8rem] rotate-[-6deg] text-right font-slogan text-[1.375rem] leading-[1.1] text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] sm:right-8 sm:top-[8.5rem] sm:text-3xl lg:hidden"
+            // Below the faces and above the fade into white, over the riders' bodies.
+            className="pointer-events-none absolute right-4 top-[52%] rotate-[-6deg] text-right font-slogan text-[1.375rem] leading-[1.1] text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] sm:right-8 sm:text-3xl lg:hidden"
           >
             Your next adventure
             <br />
@@ -73,11 +73,11 @@ export default function Home() {
           {/* CSS-only entrance (see .hero-intro): the headline must not wait
               for JavaScript to download before it can appear. */}
           <div className="hero-intro max-w-xl">
-            <p className="eyebrow">Bike, Scooters &amp; Tuk Tuk Rental in Weligama, Sri Lanka</p>
+            <p className="eyebrow normal-case tracking-[0.04em]">Bike, Scooters &amp; Tuk Tuk Rental in Weligama, Sri Lanka</p>
             <h1 className="mt-3 text-[2.125rem] font-semibold leading-[1.1] tracking-tight text-ink sm:text-[2.5rem] md:mt-4 md:text-5xl lg:text-[3.35rem]">
               Rent Your Ride
               <br />
-              <span className="text-gold">Discover your Sri Lanka/Island.</span>
+              <span className="text-gold">Discover your Sri Lanka.</span>
             </h1>
             <p className="lead mt-4 max-w-lg text-ink-soft sm:mt-5">
               Explore the beauty of Sri Lanka of your own pace with Rent &amp; Ride Weligama.

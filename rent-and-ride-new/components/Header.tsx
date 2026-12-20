@@ -91,8 +91,8 @@ export default function Header() {
     {/* Fixed rather than sticky, so it stays pinned in every browser whatever
         its parents do. Photo pages slide their banner up under it; every other
         page gets this spacer to keep the header's height in the page flow
-        (7rem with the quick-links row below desktop, 4.5rem on desktop). */}
-    {!overPhoto && <div aria-hidden className="h-[7rem] lg:h-[4.5rem]" />}
+        (6rem with the quick-links row below desktop, 4.5rem on desktop). */}
+    {!overPhoto && <div aria-hidden className="h-24 lg:h-[4.5rem]" />}
     <header
       data-clear={clear || undefined}
       className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
@@ -114,8 +114,8 @@ export default function Header() {
           } ${clear ? "opacity-100" : "opacity-0"}`}
         />
       )}
-      <div className="container-x flex h-[4.5rem] items-center justify-between gap-3">
-        <Logo tone={clear ? (isHome ? "light-until-lg" : "light") : "dark"} />
+      <div className="container-x flex h-14 items-center lg:h-[4.5rem] justify-between gap-3">
+        <Logo compact tone={clear ? (isHome ? "light-until-lg" : "light") : "dark"} />
 
         <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex xl:gap-1">
           {NAV.map((item) => (
@@ -214,7 +214,7 @@ export default function Header() {
           <nav
             id="mobile-nav"
             aria-label="Mobile"
-            className="mobile-nav absolute inset-x-0 top-full max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-b-3xl border-t border-line bg-white shadow-[0_24px_48px_-24px_rgba(20,23,26,0.45)] lg:hidden"
+            className="mobile-nav absolute inset-x-0 top-full max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-b-3xl border-t border-line bg-white shadow-[0_24px_48px_-24px_rgba(20,23,26,0.45)] lg:hidden"
           >
             <ul className="container-x py-2 sm:grid sm:grid-cols-2 sm:gap-x-3">
               {NAV.map((item, i) => {

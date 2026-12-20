@@ -42,8 +42,8 @@ export default function PageHero({
       <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-black/70 via-black/35 to-transparent md:block" />
 
       {/* The top padding includes the header, which sits over the banner:
-          7rem with its quick-links row below desktop, 4.5rem on desktop. */}
-      <div className="container-x pb-12 pt-[10rem] md:pb-20 md:pt-[12rem] lg:pb-24 lg:pt-[10.5rem]">
+          6rem with its quick-links row below desktop, 4.5rem on desktop. */}
+      <div className="container-x pb-12 pt-[9rem] md:pb-20 md:pt-[11rem] lg:pb-24 lg:pt-[10.5rem]">
         <div className="hero-intro max-w-xl">
           {eyebrow && (
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold-line [text-shadow:0_1px_6px_rgba(0,0,0,0.45)]">

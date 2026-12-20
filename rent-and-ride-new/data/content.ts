@@ -204,9 +204,9 @@ export const HOME_GALLERY = [
  * no longer used here.)
  */
 export const HERO_SLIDES = [
-  { src: REAL.heroFriendsTuktuk, alt: "Three friends beside a blue tuk-tuk and the Rent & Ride sign", position: "center 30%" },
-  { src: REAL.heroRidersNtorq, alt: "Two riders on scooters at the roadside outside the Rent & Ride shop", position: "center 50%" },
-  { src: REAL.heroCoupleScooter, alt: "A couple with a red scooter in front of the Rent & Ride sign", position: "center 45%" },
+  { src: REAL.heroFriendsTuktuk, alt: "Three friends beside a blue tuk-tuk and the Rent & Ride sign", position: "center 12%" },
+  { src: REAL.heroRidersNtorq, alt: "Two riders on scooters at the roadside outside the Rent & Ride shop", position: "center 15%" },
+  { src: REAL.heroCoupleScooter, alt: "A couple with a red scooter in front of the Rent & Ride sign", position: "center 15%" },
 ];
 
 /** Default inner-page banner; pages pass their own where it fits. */

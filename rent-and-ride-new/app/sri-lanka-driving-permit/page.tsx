@@ -76,11 +76,18 @@ const WHY_CHOOSE = [
   },
 ];
 
+// The three introduction paragraphs, shown as Step 1, 2 and 3 under the banner.
+const INTRO_STEPS = [
+  "Need a Sri Lankan Temporary Driving Permit for your trip? We make the process simple and hassle-free for international visitors.",
+  "No need to worry about complicated paperwork or physical document copies. Simply send us clear photos of your required documents, and we will take care of the application arrangements for you.",
+  "Once your permit has been approved and issued, we provide your digital copy on the same day. The entire process is designed to be quick, easy, and convenient, so you can focus on enjoying your time in Sri Lanka.",
+];
+
 const ISSUED_PERMIT_PHOTOS = [
   {
-    src: "/permit/permit-scooter.jpg",
+    src: "/permit/permit-scooter-rider.jpg",
     position: "center 30%",
-    alt: "Happy rider giving a thumbs-up on a red scooter with his Sri Lankan driving permit",
+    alt: "Rider in sunglasses on a red scooter at Rent & Ride Weligama, holding up his Sri Lankan driving permit",
   },
   {
     src: "/permit/permit-sign.jpg",
@@ -93,9 +100,9 @@ const ISSUED_PERMIT_PHOTOS = [
     alt: "Customer inside Rent & Ride Weligama holding his issued Sri Lankan temporary driving permit",
   },
   {
-    src: "/permit/permit-dmt.jpg",
-    position: "center 35%",
-    alt: "Two travelers at Rent & Ride Weligama holding their issued Sri Lankan driving permit",
+    src: "/permit/permit-tuktuk-couple.jpg",
+    position: "center 25%",
+    alt: "A smiling couple in a blue tuk-tuk holding up their issued Sri Lankan driving permit",
   },
 ];
 
@@ -160,22 +167,6 @@ export default function SriLankaDrivingPermitPage() {
         image={REAL.customersInShop}
         imagePosition="center 22%"
       >
-        <div className="mt-4 max-w-xl space-y-3 text-sm leading-7 text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]">
-          <p>
-            Need a Sri Lankan Temporary Driving Permit for your trip? We make the process simple
-            and hassle-free for international visitors.
-          </p>
-          <p>
-            No need to worry about complicated paperwork or physical document copies. Simply send
-            us clear photos of your required documents, and we will take care of the application
-            arrangements for you.
-          </p>
-          <p>
-            Once your permit has been approved and issued, we provide your digital copy on the same
-            day. The entire process is designed to be quick, easy, and convenient, so you can focus
-            on enjoying your time in Sri Lanka.
-          </p>
-        </div>
         <div className="mt-6">
           <a
             href={whatsappLink("Hi Rent & Ride! I need a Sri Lankan Temporary Driving Permit for my trip.")}
@@ -187,6 +178,20 @@ export default function SriLankaDrivingPermitPage() {
           </a>
         </div>
       </PageHero>
+
+      {/* Introduction: the service in three steps, in the owner's words. */}
+      <section id="about-the-service" className={`py-12 md:py-16 ${SECTION_OFFSET}`}>
+        <ol data-reveal-stagger className="container-x grid gap-5 md:grid-cols-3">
+          {INTRO_STEPS.map((text, i) => (
+            <li key={i} className="card relative p-6 md:p-7">
+              <p className="inline-flex rounded-full bg-gold-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep">
+                Step {i + 1}
+              </p>
+              <p className="mt-4 text-sm leading-7 text-ink-soft md:text-[0.9375rem]">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <section id="do-tourists-need-a-permit" className={`bg-white py-12 md:py-20 ${SECTION_OFFSET}`}>
         <div className="container-x grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
@@ -215,11 +220,12 @@ export default function SriLankaDrivingPermitPage() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={asset("/permit/permit-sign.jpg")}
-              alt="Happy traveler holding his issued Sri Lankan driving permit beside the Rent & Ride Weligama sign"
+              src={asset("/permit/permit-tuktuk.jpg")}
+              alt="Traveler sitting in a green tuk-tuk, holding up her issued Sri Lankan driving permit"
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover object-[center_20%]"
+              // Wide photo in a tall frame: keep her and the permit in the middle.
+              className="h-full w-full object-cover object-[45%_center]"
             />
           </div>
         </div>

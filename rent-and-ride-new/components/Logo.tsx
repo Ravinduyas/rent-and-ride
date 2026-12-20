@@ -11,15 +11,20 @@ import { asset } from "@/lib/asset";
  */
 export default function Logo({
   tone = "dark",
+  compact = false,
   className = "",
 }: {
   /** "light-until-lg": white on phones and tablets, dark from desktop up
    *  (the header over the home hero, whose photo is only behind it on phones). */
   tone?: "dark" | "light" | "light-until-lg";
+  /** Smaller roundel below desktop, for the slimmer phone header bar. */
+  compact?: boolean;
   className?: string;
 }) {
   const ink = tone === "dark" ? "text-ink" : tone === "light" ? "text-white" : "text-white lg:text-ink";
-  const size = "h-11 w-11 shrink-0 min-[360px]:h-[3.25rem] min-[360px]:w-[3.25rem] lg:h-14 lg:w-14";
+  const size = compact
+    ? "h-10 w-10 shrink-0 min-[360px]:h-11 min-[360px]:w-11 lg:h-14 lg:w-14"
+    : "h-11 w-11 shrink-0 min-[360px]:h-[3.25rem] min-[360px]:w-[3.25rem] lg:h-14 lg:w-14";
   // Over a photo the gold "WELIGAMA" needs a touch of shadow to stay readable.
   const shade = tone === "dark" ? "" : tone === "light" ? "drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]" : "max-lg:drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]";
 

@@ -45,8 +45,9 @@ const CARDS = [
     text: "Watch our videos, vehicle tours, customer stories and more.",
     cta: "Subscribe",
     href: SITE.social.youtube,
-    photo: REAL.tuktukHillRoadWide,
-    position: "center 50%",
+    photo: REAL.tuktukTempleGate,
+    // Tall photo in a wide card: show the band with the tuk-tuk and rider.
+    position: "center 82%",
     icon: (
       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#FF0000]">
         <FaYoutube size={28} />

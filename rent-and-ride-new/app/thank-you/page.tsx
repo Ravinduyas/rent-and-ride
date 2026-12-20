@@ -26,7 +26,7 @@ export default function ThankYouPage() {
         <span>
           Rent Your Ride
           <br />
-          Discover your Sri Lanka/Island.
+          Discover your Sri Lanka.
         </span>
         <PalmMark className="h-9 w-9 text-gold" />
       </p>

@@ -112,6 +112,9 @@ export const REAL = {
   /** Couple's selfie with a green Bajaj RE tuk-tuk on a leafy lane. A single
    *  900px JPEG (no WebP size variants), so it is referenced with its extension. */
   tuktukGreenCouple: "/photos/tuktuk-green-couple.jpg",
+  /** Rider leaning out of a blue tuk-tuk in front of a white and gold temple
+   *  gate. Tall photo; a single 900px JPEG, referenced with its extension. */
+  tuktukTempleGate: "/photos/tuktuk-temple-gate.jpg",
 
   // Home hero slideshow (three photos taken outside the shop, by its sign).
   /** Three friends laughing beside a blue tuk-tuk and the Rent & Ride sign. */

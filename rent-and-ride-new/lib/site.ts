@@ -8,7 +8,7 @@
  */
 export const SITE = {
   name: "Rent & Ride Weligama",
-  tagline: "Rent Your Ride. Discover your Sri Lanka/Island.",
+  tagline: "Rent Your Ride. Discover your Sri Lanka.",
   phoneDisplay: "+94 76 120 1675",
   phoneHref: "tel:+94761201675",
   /** International format, digits only, for wa.me links. */

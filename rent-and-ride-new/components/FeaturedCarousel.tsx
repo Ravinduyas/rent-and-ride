@@ -67,6 +67,7 @@ export default function FeaturedCarousel({ vehicles }: { vehicles: Vehicle[] }) 
                 {KIND[v.kind]}
               </span>
               <span className="absolute right-3 top-3 rounded-full bg-gold px-3 py-1 text-sm font-semibold text-white shadow">
+                <span className="mr-1 text-xs font-normal text-white/85">Starting from</span>
                 ${v.perDay}
                 <span className="text-xs font-normal text-white/85">/day</span>
               </span>

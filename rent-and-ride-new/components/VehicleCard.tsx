@@ -70,6 +70,7 @@ export default function VehicleCard({
           } ${compact ? "text-sm" : "text-[0.9375rem]"}`}
         >
           <span>
+            <span className="mr-1 text-xs text-ink-muted">Starting from</span>
             <span className="font-semibold text-gold-deep">${v.perDay}</span>
             <span className="text-ink-muted">/day</span>
           </span>

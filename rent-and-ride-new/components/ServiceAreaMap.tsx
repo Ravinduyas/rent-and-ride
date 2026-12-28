@@ -14,9 +14,7 @@ import { HiOutlineExternalLink } from "react-icons/hi";
 
 type Place = { name: string; lat: number; lng: number };
 
-const ZOOM = 13;
 const TILE = 256;
-const WORLD = TILE * 2 ** ZOOM;
 
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services";
 // Bottom to top. Esri tile URLs take zoom/row/column.
@@ -29,13 +27,17 @@ const LAYERS = [
 // Room around the pins, in map pixels: at the top for the pins and their
 // names, and at the bottom for names placed under a pin and for the sea.
 // Generous, so the map stays tall enough on a phone.
-const PAD = { left: 100, right: 100, top: 190, bottom: 120 };
-
-// Towns closer than this (in map pixels, side to side) would have their
+// Towns closer than CROWDED (in map pixels, side to side) would have their
 // names collide, so the more southern one shows its name below its pin.
-const CROWDED = 200;
+const FULL = { zoom: 13, pad: { left: 100, right: 100, top: 190, bottom: 120 }, crowded: 200 };
+// Compact (a half-width card on a phone): one zoom level out, and padded
+// above and below so the map comes out about square instead of a thin
+// strip. Smaller pins, and no names on them: four names don't fit in a map
+// that small (the page lists the towns beside it).
+const COMPACT = { zoom: 12, pad: { left: 45, right: 45, top: 170, bottom: 140 }, crowded: 150 };
 
-function project({ lat, lng }: { lat: number; lng: number }) {
+function project({ lat, lng }: { lat: number; lng: number }, zoom: number) {
+  const WORLD = TILE * 2 ** zoom;
   const sin = Math.sin((lat * Math.PI) / 180);
   return {
     x: ((lng + 180) / 360) * WORLD,
@@ -46,14 +48,18 @@ function project({ lat, lng }: { lat: number; lng: number }) {
 export default function ServiceAreaMap({
   places,
   mapsUrl,
+  compact = false,
   className = "",
 }: {
   places: readonly Place[];
   /** Where "Open in Maps" goes. */
   mapsUrl: string;
+  /** Small version for a half-width card on phones. */
+  compact?: boolean;
   className?: string;
 }) {
-  const points = places.map((p) => ({ ...p, ...project(p) }));
+  const { zoom: ZOOM, pad: PAD, crowded: CROWDED } = compact ? COMPACT : FULL;
+  const points = places.map((p) => ({ ...p, ...project(p, ZOOM) }));
   const minX = Math.min(...points.map((p) => p.x)) - PAD.left;
   const maxX = Math.max(...points.map((p) => p.x)) + PAD.right;
   const minY = Math.min(...points.map((p) => p.y)) - PAD.top;
@@ -109,7 +115,9 @@ export default function ServiceAreaMap({
             {/* The pin: its tip sits exactly on the town. */}
             <svg
               viewBox="0 0 24 34"
-              className="absolute bottom-0 left-1/2 h-12 w-auto -translate-x-1/2 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)] sm:h-16"
+              className={`absolute bottom-0 left-1/2 w-auto -translate-x-1/2 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)] ${
+                compact ? "h-7" : "h-12 sm:h-16"
+              }`}
               aria-hidden
             >
               <path
@@ -118,6 +126,7 @@ export default function ServiceAreaMap({
               />
               <circle cx="12" cy="12" r="4.5" fill="#fff" />
             </svg>
+            {!compact && (
             <div
               className={`absolute left-1/2 -translate-x-1/2 ${
                 below ? "top-1" : "bottom-[3.25rem] sm:bottom-[4.25rem]"
@@ -127,6 +136,7 @@ export default function ServiceAreaMap({
                 {p.name}
               </span>
             </div>
+            )}
           </div>
         );
       })}
@@ -135,12 +145,18 @@ export default function ServiceAreaMap({
         href={mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded bg-white px-2.5 py-1.5 text-xs font-medium text-[#1a73e8] shadow-md transition hover:bg-gray-50 sm:text-sm"
+        className={`absolute left-2 top-2 inline-flex items-center rounded bg-white font-medium text-[#1a73e8] shadow-md transition hover:bg-gray-50 ${
+          compact ? "gap-1 px-2 py-1 text-[11px]" : "gap-1.5 px-2.5 py-1.5 text-xs sm:text-sm"
+        }`}
       >
-        Open in Maps <HiOutlineExternalLink size={14} />
+        {compact ? "Maps" : "Open in Maps"} <HiOutlineExternalLink size={compact ? 12 : 14} />
       </a>
 
-      <figcaption className="absolute bottom-0 right-0 bg-white/80 px-1.5 py-0.5 text-[10px] text-ink-soft">
+      <figcaption
+        className={`absolute bottom-0 right-0 bg-white/80 text-ink-soft ${
+          compact ? "left-0 px-1 text-right text-[7px] leading-tight" : "px-1.5 py-0.5 text-[10px]"
+        }`}
+      >
         Imagery © Esri, Maxar, Earthstar Geographics
       </figcaption>
     </figure>

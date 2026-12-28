@@ -19,6 +19,7 @@ import { FaHelmetSafety } from "react-icons/fa6";
 import Logo from "./Logo";
 import Social from "./Social";
 import { TripadvisorBubbles } from "./ReviewCard";
+import MapEmbed from "@/components/MapEmbed";
 import { SITE } from "@/lib/site";
 
 const QUICK = [
@@ -118,13 +119,10 @@ export default function Footer() {
         <div className="col-span-2 md:col-span-4 lg:col-span-1">
           <h3 className={HEAD}>Find Us on Google Maps</h3>
           <div className="mt-4 overflow-hidden rounded-lg ring-1 ring-white/10">
-            <iframe
+            <MapEmbed
               src={SITE.mapsEmbed}
               title="Rent & Ride Weligama on Google Maps"
               className="h-36 w-full grayscale-[30%]"
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-xs text-white/70">

@@ -25,31 +25,44 @@ export const metadata = {
 // The driving permit questions, from the main FAQ list.
 const PERMIT_FAQS = FAQS.filter((f) => f.topic === "permit");
 
-type DocKey = "photo" | "passport" | "idp";
-
+// Example photos of each document, from a customer's WhatsApp message, with
+// every personal detail and face blurred (names, numbers, dates, signatures,
+// machine-readable lines). Only these blurred copies are kept in the project.
 const REQUIRED_DOCUMENTS: {
   num: string;
-  key: DocKey;
   title: string;
   description: string;
+  photo: string;
+  /** CSS object-position, so the readable part stays in the frame. */
+  position: string;
+  /** Show the whole photo, centred like a print, instead of filling the frame. */
+  print?: boolean;
+  alt: string;
 }[] = [
   {
     num: "01",
-    key: "photo",
     title: "Passport-size photograph",
     description: "A recent, clear passport style photograph of yourself.",
+    photo: "/permit/document-photo.jpg",
+    position: "center",
+    print: true,
+    alt: "Example of a passport-size photograph, blurred",
   },
   {
     num: "02",
-    key: "passport",
     title: "Passport information page",
     description: "A clear photo of your passport, showing your personal details.",
+    photo: "/permit/document-passport.jpg",
+    position: "center 45%",
+    alt: "Example of a passport information page, with the personal details blurred",
   },
   {
     num: "03",
-    key: "idp",
     title: "International Driving Permit (IDP)",
     description: "A clear photo of your International Driving Permit.",
+    photo: "/permit/document-idp.jpg",
+    position: "center 40%",
+    alt: "Example of an International Driving Permit, with the personal details blurred",
   },
 ];
 
@@ -106,66 +119,16 @@ const ISSUED_PERMIT_PHOTOS = [
   },
 ];
 
-function DocumentIllustration({ kind }: { kind: DocKey }) {
-  if (kind === "photo") {
-    return (
-      <svg viewBox="0 0 120 90" className="h-24 w-32" aria-hidden>
-        <rect x="28" y="8" width="64" height="74" rx="8" fill="#FFFFFF" stroke="#E6D9B5" strokeWidth="2" />
-        <rect x="35" y="15" width="50" height="60" rx="4" fill="#F5EFDF" />
-        <circle cx="60" cy="36" r="11" fill="#A6852E" opacity="0.85" />
-        <path d="M41 68c0-10 8.5-17 19-17s19 7 19 17" fill="#A6852E" opacity="0.65" />
-      </svg>
-    );
-  }
-  if (kind === "passport") {
-    return (
-      <svg viewBox="0 0 120 90" className="h-24 w-32" aria-hidden>
-        <rect x="14" y="14" width="92" height="62" rx="7" fill="#FFFFFF" stroke="#E6D9B5" strokeWidth="2" />
-        <line x1="60" y1="14" x2="60" y2="76" stroke="#E8E4DA" strokeWidth="1.5" />
-        <rect x="22" y="24" width="26" height="32" rx="3" fill="#F5EFDF" stroke="#E6D9B5" strokeWidth="1.5" />
-        <circle cx="35" cy="36" r="5" fill="#A6852E" opacity="0.85" />
-        <path d="M26 52c0-4.5 4-8 9-8s9 3.5 9 8" fill="#A6852E" opacity="0.6" />
-        <rect x="68" y="25" width="28" height="4" rx="2" fill="#A6852E" opacity="0.7" />
-        <rect x="68" y="34" width="22" height="3.5" rx="1.75" fill="#E6D9B5" />
-        <rect x="68" y="42" width="26" height="3.5" rx="1.75" fill="#E6D9B5" />
-        <rect x="22" y="63" width="76" height="3" rx="1.5" fill="#E8E4DA" />
-        <rect x="22" y="68" width="60" height="3" rx="1.5" fill="#E8E4DA" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 120 90" className="h-24 w-32" aria-hidden>
-      <rect x="16" y="16" width="88" height="58" rx="8" fill="#FFFFFF" stroke="#E6D9B5" strokeWidth="2" />
-      <rect x="24" y="24" width="72" height="10" rx="3" fill="#F5EFDF" />
-      <text
-        x="60"
-        y="31.5"
-        textAnchor="middle"
-        fontSize="7"
-        fontWeight="700"
-        fill="#8A6D22"
-        letterSpacing="1"
-      >
-        IDP PERMIT
-      </text>
-      <rect x="24" y="40" width="22" height="26" rx="3" fill="#F5EFDF" stroke="#E6D9B5" strokeWidth="1.5" />
-      <circle cx="35" cy="49" r="4" fill="#A6852E" opacity="0.85" />
-      <path d="M28 62c0-3.5 3-6 7-6s7 2.5 7 6" fill="#A6852E" opacity="0.6" />
-      <rect x="53" y="42" width="40" height="4" rx="2" fill="#A6852E" opacity="0.6" />
-      <rect x="53" y="50" width="32" height="3.5" rx="1.75" fill="#E6D9B5" />
-      <rect x="53" y="58" width="36" height="3.5" rx="1.75" fill="#E6D9B5" />
-    </svg>
-  );
-}
-
 export default function SriLankaDrivingPermitPage() {
   return (
     <>
       <PageHero
+        split
         eyebrow="Sri Lanka Driving Permit Service"
-        title={<>Sri Lanka Driving Permit<br />for Tourists</>}
+        title={<>Sri Lanka Driving Permit <br className="hidden lg:inline" />for Tourists</>}
         image={REAL.customersInShop}
         imagePosition="center 22%"
+        clearHeader
       >
         <div className="mt-6">
           <a
@@ -178,20 +141,6 @@ export default function SriLankaDrivingPermitPage() {
           </a>
         </div>
       </PageHero>
-
-      {/* Introduction: the service in three steps, in the owner's words. */}
-      <section id="about-the-service" className={`py-12 md:py-16 ${SECTION_OFFSET}`}>
-        <ol data-reveal-stagger className="container-x grid gap-5 md:grid-cols-3">
-          {INTRO_STEPS.map((text, i) => (
-            <li key={i} className="card relative p-6 md:p-7">
-              <p className="inline-flex rounded-full bg-gold-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep">
-                Step {i + 1}
-              </p>
-              <p className="mt-4 text-sm leading-7 text-ink-soft md:text-[0.9375rem]">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
 
       <section id="do-tourists-need-a-permit" className={`bg-white py-12 md:py-20 ${SECTION_OFFSET}`}>
         <div className="container-x grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
@@ -231,6 +180,22 @@ export default function SriLankaDrivingPermitPage() {
         </div>
       </section>
 
+      {/* The service in three steps, in the owner's words. White and with no top
+          padding, so it reads as part of the section above it. */}
+      <section id="about-the-service" className={`bg-white pb-12 pt-4 md:pb-20 md:pt-6 ${SECTION_OFFSET}`}>
+        <h2 data-reveal className="container-x h-section">How the Driving Permit Process Works</h2>
+        <ol data-reveal-stagger className="container-x mt-6 grid gap-5 md:mt-8 md:grid-cols-3">
+          {INTRO_STEPS.map((text, i) => (
+            <li key={i} className="card relative p-6 md:p-7">
+              <p className="inline-flex rounded-full bg-gold-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep">
+                Step {i + 1}
+              </p>
+              <p className="mt-4 text-sm leading-7 text-ink-soft md:text-[0.9375rem]">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section id="required-documents" className={`py-12 md:py-20 ${SECTION_OFFSET}`}>
         <div className="container-x">
           <div data-reveal>
@@ -242,13 +207,36 @@ export default function SriLankaDrivingPermitPage() {
           </div>
 
           <ol data-reveal-stagger className="mt-6 grid gap-5 sm:mt-8 md:grid-cols-3">
-            {REQUIRED_DOCUMENTS.map(({ num, key, title, description }) => (
+            {REQUIRED_DOCUMENTS.map(({ num, title, description, photo, position, print, alt }) => (
               <li key={num} className="card relative flex flex-col overflow-hidden p-6">
-                <span className="absolute right-5 top-4 text-3xl font-semibold text-gold-soft">
-                  {num}
-                </span>
-                <div className="flex h-28 items-center justify-center rounded-xl bg-paper/80 px-4">
-                  <DocumentIllustration kind={key} />
+                <div
+                  className={`relative h-48 overflow-hidden rounded-xl md:h-44 lg:h-52 ${
+                    print ? "flex items-center justify-center bg-paper" : "skeleton"
+                  }`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={asset(photo)}
+                    alt={alt}
+                    loading="lazy"
+                    decoding="async"
+                    className={
+                      print
+                        ? "h-[82%] w-auto rotate-[-3deg] rounded-sm border-4 border-white shadow-lift"
+                        : "absolute inset-0 h-full w-full object-cover"
+                    }
+                    style={{ objectPosition: position }}
+                  />
+                  <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
+                    Example
+                  </span>
+                  <span
+                    className={`absolute right-3 top-2 text-3xl font-semibold ${
+                      print ? "text-gold-line" : "text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]"
+                    }`}
+                  >
+                    {num}
+                  </span>
                 </div>
                 <h3 className="mt-5 font-semibold text-ink">{title}</h3>
                 <p className="mt-2 text-[0.8125rem] leading-6 text-ink-muted">{description}</p>

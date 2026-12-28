@@ -76,7 +76,7 @@ export default function RentalLanding({
 
   return (
     <>
-      <PageHero title={heroTitle} intro={heroIntro} image={heroImage} imagePosition={heroPosition} />
+      <PageHero split title={heroTitle} intro={heroIntro} image={heroImage} imagePosition={heroPosition} />
 
       {/* Why rent from us */}
       <section id="why-rent" className={`container-x pt-10 md:pt-14 ${SECTION_OFFSET}`}>

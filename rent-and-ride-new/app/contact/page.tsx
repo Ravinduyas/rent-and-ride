@@ -1,7 +1,9 @@
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaClock } from "react-icons/fa";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
-import ServiceAreaMap from "@/components/ServiceAreaMap";import Social from "@/components/Social";
+import ServiceAreaMap from "@/components/ServiceAreaMap";
+import Social from "@/components/Social";
+import MapEmbed from "@/components/MapEmbed";
 import { SITE } from "@/lib/site";
 import { REAL } from "@/data/photos";
 
@@ -76,22 +78,61 @@ export default function ContactPage() {
 
         <div data-reveal="right" className="space-y-6">
           <ContactForm />
-          <div className="skeleton overflow-hidden rounded-xl border border-line">
-            <iframe
+          {/* Desktop only: on phones and tablets this map is the "Our
+              Location" card beside "Service Areas" further down. */}
+          <div className="skeleton hidden overflow-hidden rounded-xl border border-line lg:block">
+            <MapEmbed
               src={SITE.mapsEmbed}
               title="Rent & Ride Weligama on Google Maps"
               className="h-64 w-full"
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
         </div>
       </section>
 
-      {/* Service areas: the towns we cover, with a map of that stretch of coast. */}
-      <section className="container-x pb-12 md:pb-20">
-        <div data-reveal className="card grid gap-6 overflow-hidden p-6 md:p-8 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+      {/* Phones and tablets: two cards side by side, our shop on Google Maps
+          and the towns we cover, with the town list below them. */}
+      <section className="container-x pb-12 md:pb-20 lg:hidden">
+        <div data-reveal className="grid grid-cols-2 gap-3 sm:gap-5">
+          <div className="card flex flex-col p-3 sm:p-4">
+            <h2 className="text-sm font-semibold text-ink sm:text-base">Our Location</h2>
+            <div className="skeleton relative mt-2 aspect-square overflow-hidden rounded-lg border border-line">
+              <MapEmbed
+                src={SITE.mapsEmbed}
+                title="Rent & Ride Weligama on Google Maps"
+                className="absolute inset-0 h-full w-full"
+              />
+            </div>
+          </div>
+          <div className="card flex flex-col p-3 sm:p-4">
+            <h2 className="text-sm font-semibold text-ink sm:text-base">Service Areas</h2>
+            <ServiceAreaMap
+              compact
+              places={SITE.serviceAreas}
+              mapsUrl={SITE.mapsUrl}
+              className="mt-2 rounded-lg border border-line"
+            />
+          </div>
+        </div>
+        <div data-reveal className="mt-6">
+          <p className="lead">We serve riders all along the South Coast, from Ahangama to Mirissa.</p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+              {SITE.serviceAreas.map(({ name: town }) => (
+                <li
+                  key={town}
+                  className="flex items-center gap-2 rounded-full border border-gold-line bg-gold-soft px-4 py-2 text-sm font-medium text-ink"
+                >
+                  <FaMapMarkerAlt className="text-[#D9BE6C]" size={13} />
+                  {town}
+                </li>
+              ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Desktop: the towns we cover, with a map of that stretch of coast. */}
+      <section className="container-x hidden pb-20 lg:block">
+        <div data-reveal className="card grid grid-cols-[1fr_1.4fr] items-center gap-6 overflow-hidden p-8">
           <div>
             <h2 className="h-section">Service Areas</h2>
             <p className="lead mt-2">

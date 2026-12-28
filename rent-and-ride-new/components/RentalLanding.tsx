@@ -44,9 +44,9 @@ export default function RentalLanding({
   drivingPhrase,
   faqs,
 }: {
-  /** Lower case, as it reads mid-sentence: "scooter", "bike", "tuk-tuk". */
+  /** Lower case, as it reads mid-sentence: "scooter", "bike", "tuk tuk". */
   noun: string;
-  /** "scooters", "bikes", "tuk-tuks". */
+  /** "scooters", "bikes", "tuk tuks". */
   plural: string;
   heroTitle: React.ReactNode;
   heroIntro: string;
@@ -59,12 +59,12 @@ export default function RentalLanding({
   nearbyPhotos: Photo[];
   /** A file under public/, e.g. "/permit/permit-scooter.jpg". */
   permitPhoto: Photo;
-  /** "ride a scooter", "drive a tuk-tuk". */
+  /** "ride a scooter", "drive a tuk tuk". */
   drivingPhrase: string;
   faqs: Faq[];
 }) {
-  // "Scooter", "Bike", "Tuk-Tuk"
-  const Noun = noun.replace(/(^|-)([a-z])/g, (_, dash, c) => dash + c.toUpperCase());
+  // "Scooter", "Bike", "Tuk Tuk"
+  const Noun = noun.replace(/(^|[-\s])([a-z])/g, (_, sep, c) => sep + c.toUpperCase());
 
   const whyRent = [
     { Icon: HiOutlineCog, title: `Well-maintained ${plural}` },
@@ -78,22 +78,7 @@ export default function RentalLanding({
     <>
       <PageHero split title={heroTitle} intro={heroIntro} image={heroImage} imagePosition={heroPosition} />
 
-      {/* Why rent from us */}
-      <section id="why-rent" className={`container-x pt-10 md:pt-14 ${SECTION_OFFSET}`}>
-        <h2 data-reveal className="h-section">Why Rent a {Noun} from Rent &amp; Ride?</h2>
-        <ul data-reveal-stagger className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
-          {whyRent.map(({ Icon, title }) => (
-            <li key={title} className="card flex items-center gap-4 p-5 lg:flex-col lg:items-start lg:gap-0">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold-soft text-gold">
-                <Icon size={22} />
-              </span>
-              <h3 className="text-sm font-semibold leading-snug text-ink lg:mt-4">{title}</h3>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Pricing: every vehicle with its daily, weekly and monthly price */}
+      {/* Pricing: every vehicle with its daily price */}
       <VehicleBrowser
         id="pricing"
         title={`${Noun} Rental Pricing`}
@@ -226,6 +211,21 @@ export default function RentalLanding({
       </section>
 
       <RentalInfo bannerOnly />
+
+      {/* Why rent from us, just before the FAQ. */}
+      <section id="why-rent" className={`container-x pb-12 md:pb-20 ${SECTION_OFFSET}`}>
+        <h2 data-reveal className="h-section">Why Rent a {Noun} from Rent &amp; Ride?</h2>
+        <ul data-reveal-stagger className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
+          {whyRent.map(({ Icon, title }) => (
+            <li key={title} className="card flex items-center gap-4 p-5 lg:flex-col lg:items-start lg:gap-0">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold-soft text-gold">
+                <Icon size={22} />
+              </span>
+              <h3 className="text-sm font-semibold leading-snug text-ink lg:mt-4">{title}</h3>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* FAQ */}
       <section id="faq" className={`bg-white py-12 md:py-20 ${SECTION_OFFSET}`}>

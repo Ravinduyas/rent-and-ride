@@ -106,15 +106,21 @@ export default function AboutPage() {
             data-reveal
             className="card mx-auto grid max-w-4xl items-center gap-6 p-6 sm:p-8 md:grid-cols-[auto_1fr] md:gap-10 md:p-10"
           >
-            {/* No photo of the founder yet: the brand's palm emblem stands in. */}
-            <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-gold-soft ring-4 ring-gold-line/40 md:h-36 md:w-36">
-              <PalmMark className="h-14 w-14 text-gold md:h-16 md:w-16" />
+            <div className="skeleton relative mx-auto h-32 w-32 overflow-hidden rounded-full ring-4 ring-gold-line/50 md:h-44 md:w-44">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={asset("/photos/founder-kanishka.jpg")}
+                alt="Kanishka, founder of Rent & Ride Weligama"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
             </div>
             <div>
               <h2 className="h-section">A Warm Welcome from Weligama</h2>
               <blockquote className="lead mt-4 space-y-4 text-ink-soft">
                 <p className="text-lg font-medium leading-relaxed text-ink md:text-xl">
-                  &ldquo;I&apos;m Kavishka, the founder of Rent &amp; Ride Weligama.&rdquo;
+                  &ldquo;I&apos;m Kanishka, the founder of Rent &amp; Ride Weligama.&rdquo;
                 </p>
                 <p>
                   Based in the heart of Sri Lanka&apos;s southern coast, I&apos;m passionate
@@ -125,7 +131,7 @@ export default function AboutPage() {
                 <p>Our goal is simple: to make your journey comfortable, easy and memorable.</p>
               </blockquote>
               <figcaption className="mt-5 font-script text-2xl text-gold-deep">
-                Kavishka, Founder
+                Kanishka, Founder
               </figcaption>
             </div>
           </figure>

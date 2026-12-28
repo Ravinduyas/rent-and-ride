@@ -16,6 +16,8 @@ export default function ReviewsPage() {
   return (
     <>
       <PageHero
+        split
+        clearHeader
         title={<>Real Reviews<br />from Real Travelers</>}
         intro="See what our guests say about their experience with Rent & Ride Weligama."
         image={REAL.tuktukBeachFriends}

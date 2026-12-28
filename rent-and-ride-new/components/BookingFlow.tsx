@@ -468,7 +468,7 @@ export default function BookingFlow() {
             <p className="mt-1 text-lg font-semibold leading-tight text-ink">{vehicle?.name ?? "No vehicle yet"}</p>
             {vehicle && (
               <p className="mt-0.5 text-xs text-ink-muted">
-                {specs(vehicle)} · ${vehicle.perDay}/day · ${vehicle.perWeek}/week
+                {specs(vehicle)} · ${vehicle.perDay}/day
               </p>
             )}
             <dl className="mt-4 space-y-2 text-sm">

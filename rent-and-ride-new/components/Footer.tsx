@@ -56,7 +56,7 @@ export default function Footer() {
         <div className="col-span-2 md:col-span-4 lg:col-span-1">
           <Logo tone="light" />
           <p className="mt-5 max-w-[230px] text-[0.8125rem] leading-6 text-white/60">
-            Scooter and bike rentals in Weligama, Mirissa, Midigama and Ahangama.
+            Scooter, bike and tuk tuk rentals in Weligama, Mirissa, Midigama and Ahangama.
           </p>
           <Social size="sm" className="mt-5" />
         </div>

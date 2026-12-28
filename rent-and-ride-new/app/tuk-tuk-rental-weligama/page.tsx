@@ -20,10 +20,10 @@ const TUKTUK_FAQS = [
 export default function TukTukRentalPage() {
   return (
     <RentalLanding
-      noun="tuk-tuk"
-      plural="tuk-tuks"
-      heroTitle={<>Tuk-Tuk Rental<br />in Weligama</>}
-      heroIntro="Looking for a tuk-tuk rental in Weligama? We offer a reliable, well-maintained tuk-tuk at an affordable price, making it easy to explore the beautiful south coast of Sri Lanka. Book your tuk-tuk and enjoy a convenient way to get around during your stay."
+      noun="tuk tuk"
+      plural="tuk tuks"
+      heroTitle={<>Tuk Tuk Rental<br />in Weligama</>}
+      heroIntro="Looking for a tuk tuk rental in Weligama? We offer a reliable, well-maintained tuk tuk at an affordable price, making it easy to explore the beautiful south coast of Sri Lanka. Book your tuk tuk and enjoy a convenient way to get around during your stay."
       heroImage={REAL.tuktukGreenCouple}
       heroPosition="center 38%"
       vehicles={TUKTUKS}
@@ -37,7 +37,7 @@ export default function TukTukRentalPage() {
         alt: "Two travelers at Rent & Ride Weligama holding their issued Sri Lankan driving permit",
         position: "center 35%",
       }}
-      drivingPhrase="drive a tuk-tuk"
+      drivingPhrase="drive a tuk tuk"
       faqs={TUKTUK_FAQS}
     />
   );

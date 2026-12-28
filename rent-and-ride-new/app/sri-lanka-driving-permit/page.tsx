@@ -11,7 +11,6 @@ import PermitSection from "@/components/PermitSection";
 import FaqList from "@/components/FaqList";
 import StillHaveQuestions from "@/components/StillHaveQuestions";
 import { FAQS } from "@/data/content";
-import { REAL } from "@/data/photos";
 import { asset } from "@/lib/asset";
 import { whatsappLink } from "@/lib/site";
 import { SECTION_OFFSET } from "@/lib/sections";
@@ -126,8 +125,10 @@ export default function SriLankaDrivingPermitPage() {
         split
         eyebrow="Sri Lanka Driving Permit Service"
         title={<>Sri Lanka Driving Permit <br className="hidden lg:inline" />for Tourists</>}
-        image={REAL.customersInShop}
-        imagePosition="center 22%"
+        // An issued AA covering permit and membership card, with the customer's
+        // name, numbers, photo and QR code blurred.
+        image="/permit/permit-covering.jpg"
+        imagePosition="center 20%"
         clearHeader
       >
         <div className="mt-6">

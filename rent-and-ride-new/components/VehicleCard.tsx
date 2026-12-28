@@ -73,12 +73,6 @@ export default function VehicleCard({
             <span className="font-semibold text-gold-deep">${v.perDay}</span>
             <span className="text-ink-muted">/day</span>
           </span>
-          {!compact && (
-            <span>
-              <span className="font-semibold text-ink">${v.perWeek}</span>
-              <span className="text-ink-muted">/week</span>
-            </span>
-          )}
         </p>
       </div>
     </Link>

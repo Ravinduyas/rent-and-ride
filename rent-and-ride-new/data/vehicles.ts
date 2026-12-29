@@ -131,7 +131,7 @@ export const TUKTUKS: Vehicle[] = [
     perDay: 28,
     perWeek: 168,
     image: REAL.tuktukStupa,
-    imagePosition: "center 78%",
+    imagePosition: "center 100%",
   },
 ];
 

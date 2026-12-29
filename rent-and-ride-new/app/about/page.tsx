@@ -31,11 +31,11 @@ const SERVICES = [
     alt: "A rider on a black motorbike by the sea, palm trees behind",
   },
   {
-    title: "Tuk-Tuk Rental",
+    title: "Tuk Tuk Rental",
     href: "/tuk-tuk-rental-weligama",
     photo: REAL.tuktukBeachTrio,
     position: "center 50%",
-    alt: "Three friends with a blue tuk-tuk on a sandy beach",
+    alt: "Three friends with a blue tuk tuk on a sandy beach",
   },
   {
     title: "Driving Permit Assistance",
@@ -49,7 +49,7 @@ const SERVICES = [
 export const metadata = {
   title: "About Us — Rent & Ride Weligama",
   description:
-    "Explore Sri Lanka, your way. Rent & Ride is your local travel partner in Weligama, with reliable scooters, bikes and tuk-tuks and friendly local support.",
+    "Explore Sri Lanka, your way. Rent & Ride is your local travel partner in Weligama, with reliable scooters, bikes and tuk tuks and friendly local support.",
 };
 
 export default function AboutPage() {
@@ -75,7 +75,7 @@ export default function AboutPage() {
             </p>
             <p>
               We help travellers explore the area at their own pace by providing
-              convenient scooter, motorbike and tuk-tuk rental.
+              convenient scooter, motorbike and tuk tuk rental.
             </p>
             <p>
               Our focus is on friendly customer service, well-maintained vehicles

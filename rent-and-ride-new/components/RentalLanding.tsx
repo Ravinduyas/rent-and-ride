@@ -37,6 +37,7 @@ export default function RentalLanding({
   heroIntro,
   heroImage,
   heroPosition,
+  heroClearHeader = false,
   vehicles,
   longTermPhoto,
   nearbyPhotos,
@@ -52,6 +53,9 @@ export default function RentalLanding({
   heroIntro: string;
   heroImage: string;
   heroPosition: string;
+  /** Phones: start the hero photo below the header, for photos whose
+   *  subjects' faces are near the top (see PageHero clearHeader). */
+  heroClearHeader?: boolean;
   vehicles: Vehicle[];
   /** One of our photos (data/photos.ts). */
   longTermPhoto: Photo;
@@ -76,7 +80,14 @@ export default function RentalLanding({
 
   return (
     <>
-      <PageHero split title={heroTitle} intro={heroIntro} image={heroImage} imagePosition={heroPosition} />
+      <PageHero
+        split
+        clearHeader={heroClearHeader}
+        title={heroTitle}
+        intro={heroIntro}
+        image={heroImage}
+        imagePosition={heroPosition}
+      />
 
       {/* Pricing: every vehicle with its daily price */}
       <VehicleBrowser

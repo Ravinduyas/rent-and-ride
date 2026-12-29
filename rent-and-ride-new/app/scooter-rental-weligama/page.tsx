@@ -19,8 +19,10 @@ export default function ScooterRentalPage() {
       plural="scooters"
       heroTitle={<>Scooter Rental<br />in Weligama</>}
       heroIntro="Looking for a scooter rental in Weligama? We offer reliable, well-maintained scooters at affordable prices, making it easy to explore the beautiful south coast of Sri Lanka. Book your scooter and enjoy a convenient way to get around during your stay."
-      heroImage={REAL.shopSignScooter}
-      heroPosition="center 38%"
+      // A couple on a red TVS Ntorq by the Rent & Ride sign.
+      heroImage="/photos/scooter-hero-couple.jpg"
+      heroPosition="center 24%"
+      heroClearHeader
       vehicles={SCOOTERS}
       longTermPhoto={{ src: REAL.ntorqRiders, alt: "Two riders on scooters, a grey TVS Ntorq in front", position: "center 20%" }}
       nearbyPhotos={[

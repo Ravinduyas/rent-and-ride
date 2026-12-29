@@ -1,5 +1,5 @@
 /**
- * Shared by the Rentals page sections and its pinned SectionTabs. Kept out
+ * Shared by the Rental page sections and its pinned SectionTabs. Kept out
  * of SectionTabs.tsx because that's a client module, and a server component
  * importing a plain value from one gets a client reference, not the value.
  */

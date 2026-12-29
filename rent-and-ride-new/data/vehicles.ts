@@ -7,7 +7,7 @@ export type Vehicle = {
   transmission: "Automatic" | "Manual";
   /** Shown as "125cc"; electric models use "Electric"; empty to omit. */
   engine: string;
-  /** Filter group within a Rentals section. */
+  /** Filter group within a Rental section. */
   group: "110cc" | "125cc" | "150cc+" | "Electric" | "Three Wheeler";
   seats: number;
   perDay: number;

@@ -9,7 +9,7 @@ import { REAL } from "@/data/photos";
 export const metadata = {
   title: "FAQ — Rent & Ride Weligama",
   description:
-    "Licences, pickup, helmets, weekly rentals, permits, payment and damage — answers to common questions about renting with Rent & Ride.",
+    "Licences, pickup, helmets, weekly rental, permits, payment and damage — answers to common questions about renting with Rent & Ride.",
 };
 
 export default function FaqPage() {

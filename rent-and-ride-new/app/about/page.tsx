@@ -17,21 +17,21 @@ const VALUES = [
  * (data/photos.ts) or, ending in .jpg, a single file under public/. */
 const SERVICES = [
   {
-    title: "Scooter Rentals",
+    title: "Scooter Rental",
     href: "/scooter-rental-weligama",
     photo: REAL.ridersRedScooters,
     position: "center 55%",
     alt: "Two riders on red scooters on a palm-lined road",
   },
   {
-    title: "Motorbike Rentals",
+    title: "Motorbike Rental",
     href: "/bike-rental-weligama",
     photo: REAL.riderPalms,
     position: "center 50%",
     alt: "A rider on a black motorbike by the sea, palm trees behind",
   },
   {
-    title: "Tuk-Tuk Rentals",
+    title: "Tuk-Tuk Rental",
     href: "/tuk-tuk-rental-weligama",
     photo: REAL.tuktukBeachTrio,
     position: "center 50%",
@@ -75,7 +75,7 @@ export default function AboutPage() {
             </p>
             <p>
               We help travellers explore the area at their own pace by providing
-              convenient scooter, motorbike and tuk-tuk rentals.
+              convenient scooter, motorbike and tuk-tuk rental.
             </p>
             <p>
               Our focus is on friendly customer service, well-maintained vehicles
@@ -125,7 +125,7 @@ export default function AboutPage() {
                 <p>
                   Based in the heart of Sri Lanka&apos;s southern coast, I&apos;m passionate
                   about helping travellers discover the freedom and beauty of this
-                  wonderful destination by offering convenient vehicle rentals,
+                  wonderful destination by offering convenient vehicle rental,
                   friendly service and personal local support.
                 </p>
                 <p>Our goal is simple: to make your journey comfortable, easy and memorable.</p>

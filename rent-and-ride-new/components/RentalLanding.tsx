@@ -27,7 +27,7 @@ const NEARBY_AREAS = ["Weligama", "Mirissa", "Midigama", "Ahangama"];
 /**
  * The layout shared by the Scooter, Bike and Tuk-Tuk rental pages, from the
  * owner's plan for the scooter page: banner, why rent from us, pricing (the
- * vehicle list), longer rentals, nearby areas, driving requirements, FAQ.
+ * vehicle list), longer rental, nearby areas, driving requirements, FAQ.
  * Each page passes its own vehicle, wording and photos.
  */
 export default function RentalLanding({
@@ -97,7 +97,7 @@ export default function RentalLanding({
         vehicles={vehicles}
       />
 
-      {/* Longer rentals. Phones: the note, the photo, then the offer.
+      {/* Longer rental. Phones: the note, the photo, then the offer.
           Desktop: note and photo on the left, the offer on the right. */}
       <section id="long-term" className={`container-x pb-12 md:pb-16 ${SECTION_OFFSET}`}>
         <div className="card grid overflow-hidden lg:grid-cols-2">

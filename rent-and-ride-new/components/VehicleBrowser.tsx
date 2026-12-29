@@ -8,7 +8,7 @@ import VehicleCard from "./VehicleCard";
 import { SECTION_OFFSET } from "@/lib/sections";
 
 /**
- * One section of the Rentals page: heading, optional engine filter, grid.
+ * One section of the Rental page: heading, optional engine filter, grid.
  * The filter only appears when the vehicles span more than one group.
  */
 export default function VehicleBrowser({
